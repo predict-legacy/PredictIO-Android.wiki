@@ -30,7 +30,7 @@ To initiate the SDK and setting up interface.
     parktag.setListener(parktagListenerInstance);	
 ```
 You should update it to:
-```Objective-C
+```java
    PredictIO predictIO = PredictIO.getInstance(getApplicationContext());
    predictIO.setAppOnCreate(this);
    predictIO.setListener(predictIOInterfaceInstance);
@@ -128,3 +128,66 @@ You should update it to:
 ```java
 void didUpdateLocation(Location location)
 ```
+
+## AndroidManifest Tags 
+Update following tags
+
+### Meta Data
+```xml
+<meta-data android:name="mobi.parktag.sdk.api.key" android:value="YOUR_API_KEY" />
+```
+You should update it to:
+```xml
+<meta-data android:name="io.predict.sdk.API_KEY" android:value="YOUR_API_KEY" />
+```
+### Service tags
+```xml
+<service android:name="mobi.parktag.sdk.detection.services.ParktagCellManager" android:exported="false" />
+<service android:name="mobi.parktag.sdk.detection.services.ParktagService" android:exported="false" />
+<service android:name="mobi.parktag.sdk.detection.services.ParktagLocationManager" android:exported="false" />
+<service android:name="mobi.parktag.sdk.detection.services.ParktagComService" android:exported="false" />
+```
+You should update it to:
+```xml
+<service android:name="io.predict.sdk.detection.services.PIOMainService" android:exported="false" />
+<service android:name="io.predict.sdk.detection.services.PIOUtilService" android:exported="false" />
+<service android:name="io.predict.sdk.detection.services.PIOLocationService" android:exported="false" />
+<service android:name="io.predict.sdk.detection.services.PIOComService" android:exported="false" />
+```
+### Receiver tags
+```xml
+<receiver android:name="mobi.parktag.sdk.detection.recievers.ParktagReceiver" >
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.AIRPLANE_MODE" />
+        <action android:name="android.location.PROVIDERS_CHANGED" />
+        <action android:name="android.net.wifi.STATE_CHANGE" />
+        <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+        <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+        <action android:name="com.sonymobile.SUPER_STAMINA_SETTING_CHANGED" />
+    </intent-filter>
+    <intent-filter>
+        <action android:name="android.intent.action.PACKAGE_REPLACED" />
+        <data android:scheme="package" />
+    </intent-filter>
+</receiver>
+```
+You should update it to:
+```xml
+<receiver android:name="io.predict.sdk.detection.receivers.PIOReceiver">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.AIRPLANE_MODE" />
+        <action android:name="android.location.PROVIDERS_CHANGED" />
+        <action android:name="android.net.wifi.STATE_CHANGE" />
+        <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+        <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+        <action android:name="com.sonymobile.SUPER_STAMINA_SETTING_CHANGED" />
+    </intent-filter>
+    <intent-filter>
+        <action android:name="android.intent.action.PACKAGE_REPLACED" />
+        <data android:scheme="package" />
+    </intent-filter>
+</receiver>
+```
+
