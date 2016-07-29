@@ -1,36 +1,22 @@
-### Setting up the SDK
+### SDK Methods
+
 #### Overview
-* Instantiate predict.io - Instantiate predict.io and setup the interface.
-* Start predict.io - Start getting call backs from predict.io. 
-* Stop predict.io - Stop getting call backs from predict.io.
-* Tracker Status- This method shows whether predict.io is active or not.
+* Start - Start predict.io tracker. 
+* Stop - Stop predict.io tracker.
+* Tracker Status - Shows whether predict.io is active or not.
 * Device Identifier - An alphanumeric string that uniquely identifies a device to predict.io.
+* Full Precision - Special mode which gives better results.
+* Precision Status - Shows whether full precision mode is active or not.
+* Set Callbacks - Set predict.io's callbacks
+* Required Permissions - An array of [permissions](http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous) required to start predict.io tracker.
+* Notifies predict.io - Notifies predict.io that app has initialized.
 
 #### Details
-##### Instantiate predict.io
-Here we instantiate predict.io, set the API key and it's interface.
-```java
-// Implement PredictIOInterface in your class that extends Application and instantiate predict.io Object
- public class YOUR_APPLICATION_CLASS extends Application implements PredictIOInterface {
-
-        @Override
-        public void onCreate() {
-        super.onCreate();
-        // The following code sample instantiate predict.io SDK and sets the callbacks:
-        PredictIO predictIO = PredictIO.getInstance(getApplicationContext());
-        predictIO.setAppOnCreate(this);
-        predictIO.setListener(this);                   
-
-        //Your app code..
-        }
-}
-```
-##### Start predict.io
+##### Start
 This starts predict.io if the API-Key is set, otherwise it returns an error in activationFailed(errorCode).  
-[Permissions](http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous)
 ```java
 /**
- * Starts the PredictIO Tracker.
+ * Starts the predict.io Tracker.
  * This method will validate the API KEY (Asynchronously), incase of failure
  * activationFailed method (of PredictIOInterface) will be called with appropriate error code
  *
@@ -42,55 +28,96 @@ This starts predict.io if the API-Key is set, otherwise it returns an error in a
             Manifest.permission.ACCESS_COARSE_LOCATION})
  void start();
 ```
-###### Sample code
-```java
-// To start tracker
-PredictIO.getInstance(context).start();
-```
-##### Stop predict.io
+
+##### Stop
+This stops predict.io tracker and reset tracker state.
 ```java
 /**
- * Stops PredictIO tracker and reset tracker state
+ * Stops predict.io tracker and reset tracker state
  */
  void stop();
 ```
-###### Sample code
-```java
-// To stop tracker
-PredictIO.getInstance(context).stop();
-```
+
 ##### Tracker Status
 This method returns the status of predict.io. predictIOStatus (i.e. if it is active or not).
 ```java
 /**
  * Use this method to verify if Tracker is active or not
  *
- * @return true, if PredictIO tracker is in running state otherwise false
+ * @return true, if predict.io tracker is in running state otherwise false
  */
 
  boolean isTrackerRunning();
 ```
-###### Sample code
-```java
-// tracker status
-PredictIO.getInstance(context).isTrackerRunning();  
-```
+
 ##### Device Identifier
 An alphanumeric string that uniquely identifies a device to predict.io.
 ```java
 /**
- * Use this method to get unique id(Identifier) assigned to each device by PredictIO SDK
+ * Use this method to get unique id(Identifier) assigned to each device by predict.io 
  *
  * @param Context
  * @return UUID
  */
  String getDeviceIdentifier();
 ```
-###### Sample code
+
+##### Full Precision 
+This method set full precision mode, which gives much better results.
 ```java
-PredictIO.getInstance(context).getDeviceIdentifier();
+/**
+ * Enables/Disables full precision mode, Full precision mode gives much better results but uses little bit more battery.
+ * It can enabled any time, but disabling will also reset tracker state.
+ *
+ * @param enabled
+ */
+ void enableFullPrecision(boolean)
 ```
-### SDK Functions
+
+##### Precision Status
+This method to verify if Tracker is active in full precision mode.
+```java
+/**
+ * Use this method to verify if Tracker is active in full precision mode or not
+ *
+ * @return true if predict.io is in full precision otherwise false
+ */
+ boolean isFullPrecisionEnabled()
+```
+
+##### Set Callbacks 
+This method set predict.io callbacks.
+```java
+/**
+ * Instance of implemented PredictIOInterface must be set to receive  predict.io events
+ *
+ * @param listener Object which implements PredictIOInterface
+ */
+ void setListener(PredictIOInterface)
+```
+
+##### Required Permissions
+This method return an array of permissions required to start predict.io tracker.
+```java
+/**
+ * Dangerous Permissions Ref: Permissions
+ *
+ * @return array of dangerous permissions required to start predict.io tracker
+ */
+ static String[] getAllRequiredDangerousPermissions()
+```
+
+##### Notifies predict.io
+This notifies predict.io that app is initialized.
+```java
+/**
+ * Call this method within onCreate() of Application class.
+ * This notifies predict.io that app has initialized.
+ */
+ void setAppOnCreate(Application)
+```
+
+### SDK Callbacks
 #### Overview
 * departedLocation - Invoked when the user has just departed.
 * departureCanceled - Invoked when the last departure event is unable to validate.
