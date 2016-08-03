@@ -74,10 +74,10 @@ Easy to answer! No, our SDK does not affect your app, it makes it even better.
 >  Note: Android will only prompt user for “Location” permission.
 
 # Known Issues
-* [Google Play Services](https://developers.google.com/android/guides/overview) Must use same version of google play services in your whole project which our sdk is using. E.g. if our sdk requires 9.0.1 than use google analytics library of 9.0.1 version as well.
-* [Marshmallow Permissions](https://developer.android.com/intl/es/training/permissions/index.html) Make your app compatible with marshmallow (6.0) devices and ask user for required permissions before starting tracker.
-* [ProGuard](https://developer.android.com/studio/build/shrink-code.html) Must add [sdk proguard rules](https://github.com/predict-io/predict-io-android/wiki/ProGuard) in your project proguard file.
-* [Manifest](https://developer.android.com/guide/topics/manifest/manifest-intro.html) Make sure you have given your sdk key in your manifest file and also have added required permissions under manifest tag and required services and receivers under application tag.
+* Must use same version of [Google Play Services](https://developers.google.com/android/guides/overview) in your whole project which our sdk is using. E.g. if our sdk requires 9.0.1 than use google analytics library of 9.0.1 version as well.
+* Make your app [Compatible With Marshmallow (6.0)](https://github.com/predict-io/predict-io-android/wiki/Marshmallow-Compatibility-(Android-6.0)) devices and ask user for required permissions before starting tracker.
+* Must add [SDK Proguard Rules](https://github.com/predict-io/predict-io-android/wiki/ProGuard) in your project's proguard file.
+* Make sure you have given your sdk key in your manifest file and also have added required permissions under manifest tag and required services and receivers under application tag.
 * Location\GPS should be enabled\on in smartphone's settings.
 * Airplane mode should be disabled\off in smartphone's settings, as our SDK stops in Airplane mode for battery optimization.
 * Smartphone should have internet access while calling SDK's start() method.
