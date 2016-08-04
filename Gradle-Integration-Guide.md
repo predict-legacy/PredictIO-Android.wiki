@@ -20,24 +20,6 @@ dependencies {
 ```
 >  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.0.1, otherwise there is a high possibility of getting errors.
 
-- Once this is done Override the onCreate() Method of Application class and pass the implementation of io.predict.PredictIOInterface interface to PredictIO Sdk using following method:  
-```java 
- public class YOUR_APPLICATION_CLASS extends Application implements PredictIOInterface {
-
-    @Override
-    public void onCreate() {
-    super.onCreate();
-    //PredictIO SDK code
-    PredictIO predictIO = PredictIO.getInstance(getApplicationContext());
-    // This notifies sdk that app is initialised, this is important for the performance of the detection.
-    predictIO.setAppOnCreate(this);
-    // set this to get event callbacks
-    predictIO.setListener(this);	        		
-        
-    //Your app code..
-    }
-  }
-```
 - Add following tags in **AndroidManifest.xml**  
 
 **YOUR_API_KEY** provided with meta-data tag  
@@ -95,23 +77,5 @@ Receiver tags
 </receiver>
 ```
 
-### How to Use:
-#### Overview
-* Start predict.io - Start getting call backs from predict.io. 
-* Stop predict.io - Stop getting call backs from predict.io.
-
-#### Details
-##### Start predict.io
-This starts predict.io if the API-Key is set, otherwise it returns an error in activationFailed(int errorCode) callback.  
-```java
- PredictIO instance = PredictIO.getInstance(context);  
- // To enable in full precision mode  
- instance.enableFullPrecision(true);  
- // To start the tracker
- instance.start();
-```
-##### Stop predict.io
-```java
- // To stop tracker
- PredictIO.getInstance(context).stop();
-```
+### API Documentation & Usage Guide
+For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/predict-io-android/wiki/API-Documentation-&-Usage-Guide).
