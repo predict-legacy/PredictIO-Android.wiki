@@ -69,5 +69,4 @@ Receiver tags
 </receiver>
 ```
 
-### API Documentation & Usage Guide
-For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/predict-io-android/wiki/API-Documentation-&-Usage-Guide).
+_For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/predict-io-android/wiki/API-Documentation-&-Usage-Guide)._
