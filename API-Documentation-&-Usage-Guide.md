@@ -15,19 +15,17 @@ public class YOUR_APPLICATION_CLASS extends Application implements PredictIOInte
 
  @Override
  public void onCreate() {
- super.onCreate();
+ ...
  // The following code sample instantiate predict.io SDK and sets the callbacks:
  PredictIO predictIO = PredictIO.getInstance(getApplicationContext());
  predictIO.setAppOnCreate(this);
  predictIO.setListener(this);                   
-
- //Your app code..
+ ...
  }
-...
 ```
 ##### Start predict.io
-This starts predict.io if the API-Key is set, otherwise it returns an error in activationFailed(errorCode).  
-[Permissions](http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous)
+This starts predict.io if the API-Key is set, otherwise it returns an error in PredictIOInterface.activationFailed(int errorCode).  
+
 ```java
 /**
  * Starts the predict.io Tracker.
@@ -37,17 +35,15 @@ This starts predict.io if the API-Key is set, otherwise it returns an error in a
  * @throws Exception with message "Google Play Services Error" if Google Play services are not installed
  *                   with message "Permission is not granted by user." if required dangerous permission is not granted.
  */
-    @RequiresPermission(allOf = {
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION})
+ @RequiresPermission(allOf = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION})
  void start();
 ```
 ###### Sample code
 ```java
- // To start tracker
  PredictIO.getInstance(context).start();
 ```
 ##### Stop predict.io
+Stops predict.io tracker and reset tracker state
 ```java
 /**
  * Stops predict.io tracker and reset tracker state
@@ -56,11 +52,10 @@ This starts predict.io if the API-Key is set, otherwise it returns an error in a
 ```
 ###### Sample code
 ```java
- // To stop tracker
  PredictIO.getInstance(context).stop();
 ```
 ##### predict.io Status
-This method returns the status of predict.io. predictIOStatus (i.e. if it is active or not).
+This method returns the status of predict.io, predictIOStatus (i.e. if it is active or not).
 ```java
 /**
  * Use this method to verify if Tracker is active or not
@@ -72,7 +67,6 @@ This method returns the status of predict.io. predictIOStatus (i.e. if it is act
 ```
 ###### Sample code
 ```java
- // tracker status
  PredictIO.getInstance(context).isTrackerRunning();  
 ```
 ##### Device Identifier
@@ -81,7 +75,6 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 /**
  * Use this method to get unique id(Identifier) assigned to each device by predict.io 
  *
- * @param Context
  * @return UUID
  */
  String getDeviceIdentifier();
@@ -93,15 +86,15 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 
 ### SDK Methods
 #### Overview
-* Full Precision - Special mode which gives better results.
-* Precision Status - Shows whether full precision mode is active or not.
-* Callbacks predict.io - Set predict.io's callbacks
-* Required Permissions - An array of [permissions](http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous) required to start predict.io tracker.
-* Notifies predict.io - Notifies predict.io that app has initialized.
+* predict.io Precision – High precision mode, provides better results but uses more battery.
+* predict.io Precision Status - Shows whether full precision mode is active or not.
+* predict.io Interface Callbacks  - Set predict.io's callbacks
+* predict.io Notify  - Notifies predict.io that app has initialized.
 
 #### Details
-##### Full Precision 
-This method set full precision mode, which gives much better results.
+##### predict.io Precision 
+Enables/Disables full precision mode, Full precision mode gives much better results but uses little bit more battery.
+It can enabled any time, but disabling will also reset tracker state.
 ```java
 /**
  * Enables/Disables full precision mode, Full precision mode gives much better results but uses little bit more battery.
@@ -116,8 +109,8 @@ This method set full precision mode, which gives much better results.
  PredictIO.getInstance(context).enableFullPrecision(true);
 ```
 
-##### Precision Status
-This method to verify if Tracker is active in full precision mode.
+##### predict.io Precision Status
+Use this method to verify if Tracker is active in full precision mode or not
 ```java
 /**
  * Use this method to verify if Tracker is active in full precision mode or not
@@ -131,8 +124,8 @@ This method to verify if Tracker is active in full precision mode.
  PredictIO.getInstance(context).isFullPrecisionEnabled();
 ```
 
-##### Callbacks predict.io
-This method set predict.io callbacks.
+##### predict.io Interface Callbacks
+Instance of implemented PredictIOInterface must be set to receive  predict.io events
 ```java
 /**
  * Instance of implemented PredictIOInterface must be set to receive  predict.io events
@@ -146,23 +139,8 @@ This method set predict.io callbacks.
  PredictIO.getInstance(context).setListener(PredictIOInterfaceInstance);
 ```
 
-##### Required Permissions
-This method return an array of permissions required to start predict.io tracker.
-```java
-/**
- * Dangerous Permissions Ref: Permissions
- *
- * @return array of dangerous permissions required to start predict.io tracker
- */
- static String[] getAllRequiredDangerousPermissions()
-```
-###### Sample code
-```java
- PredictIO.getAllRequiredDangerousPermissions();
-```
-
-##### Notifies predict.io
-This notifies predict.io that app is initialized.
+##### predict.io Notify
+Call this method within onCreate() of Application class. This notifies predict.io that app has initialized.
 ```java
 /**
  * Call this method within onCreate() of Application class.
@@ -259,11 +237,11 @@ This method is invoked when new location information is received from location s
  void didUpdateLocation(Location location);
 ```
 ##### Activation Failed
-This method is called when there is any failure in activation of predict.io  
-[Error codes for GoogleApiClient](https://developers.google.com/android/reference/com/google/android/gms/common/ConnectionResult)
+This method is called when there is any failure in activation of predict.io [Error codes for GoogleApiClient](https://developers.google.com/android/reference/com/google/android/gms/common/ConnectionResult)
 
 ```java
 /**
+ *This is invoked when there is any failure in activation of predict.io
  * @param errorCode 
  *  -> Error codes for GoogleApiClient
  *  SERVICE_MISSING = 1;
