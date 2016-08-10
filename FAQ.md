@@ -44,7 +44,7 @@ Just like you, our primary concern is protecting people’s privacy. Our own [pr
 We have gone through several security audits with large corporates. We are confident to be able to adhere to any of your standard, too
 
 ## Which user data is collected by predict.io?
-When you implement the [predict.io](http://www.predict.io/) SDK, we collect non-PII (anonymous) data of the users using the SDK. This includes events data as well as device data to improve the service e.g. regarding performance and battery consumption (see [Terms of Service](http://www.predict.io/terms-of-service/) for more details).
+When you implement the predict.io SDK, we collect non-PII (anonymous) data of the users using the SDK. This includes events data as well as device data to improve the service e.g. regarding performance and battery consumption (see [Terms of Service](http://www.predict.io/terms-of-service/) for more details).
 
 # Setup
 ## How do I test integration?
@@ -73,17 +73,17 @@ Easy to answer! No, our SDK does not affect your app, it makes it even better.
 
 >  Note: Android will only prompt user for “Location” permission.
 
-# Known Issues
-* Must use same version of [Google Play Services](https://developers.google.com/android/guides/overview) in your whole project which our sdk is using. E.g. if our sdk requires 9.0.1 than use google analytics library of 9.0.1 version as well.
-* Make your app [Compatible With Marshmallow (6.0)](https://github.com/predict-io/predict-io-android/wiki/Marshmallow-Compatibility-(Android-6.0)) devices and ask user for required permissions before starting tracker.
-* Must add [SDK Proguard Rules](https://github.com/predict-io/predict-io-android/wiki/ProGuard) in your project's proguard file.
-* Make sure you have given your sdk key in your manifest file and also have added required permissions under manifest tag and required services and receivers under application tag.
-* Location\GPS should be enabled\on in smartphone's settings.
-* Airplane mode should be disabled\off in smartphone's settings, as our SDK stops in Airplane mode for battery optimization.
-* Smartphone should have internet access while calling SDK's start() method.
-* Power/Battery saving mode should be disabled\off in smartphone's settings.
-* Testing SDK is not possible on any emulator. 
-* If you are having any issue regarding SDK integration or callbacks while testing, then first try to test our [PredictIOSample](https://github.com/predict-io/predict-io-android/tree/master/PredictIOSample) project by adding your API key in it. If still issue persist then zip and email your PredictIOSample along with your API key and APK file to us.
+# Known Issues (_This heading and content requires review_)
+* Use same version of [Google Play Services](https://developers.google.com/android/guides/overview) in the whole project which predict.io SDK is using. E.g. if predict.io SDK requires 9.0.1 than use google analytics library of 9.0.1 version as well.
+* Make sure your app is [Compatible With Marshmallow (6.0)](https://github.com/predict-io/predict-io-android/wiki/Marshmallow-Compatibility-(Android-6.0)) devices and prompt user for required permissions before starting tracker.
+* Make sure you add [SDK Proguard Rules](https://github.com/predict-io/predict-io-android/wiki/ProGuard-Guide) in your project's Proguard file.
+* Make sure you have given your SDK key in your manifest file and also have added required permissions under manifest tag and required services and receivers under application tag.
+* Location\GPS should be enabled\ON in smartphone's settings.
+* Airplane mode should be disabled\OFF in smartphone's settings, as predict.io SDK is suspended in Airplane mode for optimal battery performance.
+* Device should have internet access while SDK's start() method is invoked.
+* Power/Battery saving mode should be disabled\off in device settings.
+* Testing predict.io SDK is not possible on any emulator. 
+* If you are having any issue regarding SDK integration or callbacks, then first try to test provided [PredictIOSample](https://github.com/predict-io/predict-io-android/tree/master/PredictIOSample) (make sure you add your API key in the sample project). If issue still persist then zip and email your PredictIOSample along with your API key and APK file to us.
 
 # Pricing 
 Check out our [pricing section](http://www.predict.io/pricing/) to select your plan.
