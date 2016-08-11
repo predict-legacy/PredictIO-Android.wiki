@@ -87,41 +87,41 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 ### SDK Methods
 #### Overview
 * predict.io Precision – High precision mode, provides better results but uses more battery.
-* predict.io Precision Status - Shows whether full precision mode is active or not.
+* predict.io Precision Status - Shows whether predict.io is active in high precision mode or low precision mode.
 * predict.io Interface Callbacks  - Set predict.io's callbacks
 * predict.io Notify  - Notifies predict.io that app has initialized.
 
 #### Details
 ##### predict.io Precision 
-Enables/Disables full precision mode, Full precision mode gives much better results but uses little bit more battery.
-It can enabled any time, but disabling will also reset tracker state.
+High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
+It can be set any time, but will also reset predict.io state.
 ```java
 /**
- * Enables/Disables full precision mode, Full precision mode gives much better results but uses little bit more battery.
- * It can enabled any time, but disabling will also reset tracker state.
+ * High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
+ * It can be set any time, but will also reset predict.io state.
  *
- * @param enabled
+ * @param PrecisionMode
  */
- void enableFullPrecision(boolean)
+ void setPrecision(PrecisionMode)
 ```
 ###### Sample code
 ```java
- PredictIO.getInstance(context).enableFullPrecision(true);
+ PredictIO.getInstance(context).setPrecision(PrecisionMode.HIGH);
 ```
 
 ##### predict.io Precision Status
-Use this method to verify if Tracker is active in full precision mode or not
+Use this method to verify if predict.io is active in high precision mode or low precision mode
 ```java
 /**
- * Use this method to verify if Tracker is active in full precision mode or not
+ * Use this method to verify if predict.io is active in high precision mode or low precision mode
  *
- * @return true if predict.io is in full precision otherwise false
+ * @return predict.io active precision mode
  */
- boolean isFullPrecisionEnabled()
+ PrecisionMode getPrecision()
 ```
 ###### Sample code
 ```java
- PredictIO.getInstance(context).isFullPrecisionEnabled();
+ PredictIO.getInstance(context).getPrecision();
 ```
 
 ##### predict.io Interface Callbacks
