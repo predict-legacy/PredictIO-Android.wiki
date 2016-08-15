@@ -2,18 +2,20 @@ predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delig
 
 This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
 
+_In predict.io 3.0 instead of multiple parameters we are using PIOTripSegment object, for more details [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment)._
+
 ## Instantiate SDK
-To initiate the SDK and setting up interface. 
+To initiate the SDK and setting up Listener. 
 ```java
 Parktag parktag = Parktag.getInstance(getApplicationContext());
 parktag.setAppOnCreate(this);
-parktag.setListener(parktagListenerInstance);	
+parktag.setListener(parktagInterfaceInstance);	
 ```
 You should update it to:
 ```java
 PredictIO predictIO = PredictIO.getInstance(getApplicationContext());
 predictIO.setAppOnCreate(this);
-predictIO.setListener(predictIOInterfaceInstance);
+predictIO.setListener(predictIOListenerInstance);
 ```
 
 ## Starting SDK
@@ -25,7 +27,7 @@ instance.start();
 You should update it to:
 ```java
 PredictIO instance = PredictIO.getInstance(context);  
-instance.start();
+instance.start(PIOActivationListenerInstance);
 ```
 
 ## Stop SDK
@@ -38,17 +40,17 @@ You should update it to:
 PredictIO.getInstance(context).stop();  
 ```
 
-## Implementing Interface
-We've changed the Interface of our SDK.
+## Implementing Listener
+We've changed the Listener of our SDK.
 ```java
 ParktagInterface
 ```
 You should update it to:
 ```java
-PredictIOInterface
+PredictIOListener
 ```
 
-## Interface Methods 
+## Listener Methods 
 We also changed the callbacks of SDK. Below is the list of changed function.
 
 ### Vacated Parking
@@ -57,7 +59,7 @@ void vacatedParking(Location startLocation, long timeOfDetection, TransportMode 
 ```
 You should update it to:
 ```java
-void departedLocation(Location departureLocation, long departureTime, TransportMode transportMode) 
+void departed(PIOTripSegment tripSegment)
 ```
 
 ### Vacated Parking Canceled
@@ -75,7 +77,7 @@ void vehicleParkedSuspected(Location parkedLocation, long startTime, long endTim
 ```
 You should update it to:
 ```java
-void arrivalSuspectedFromLocation(Location arrivalLocation, long departureTime, long arrivalTime, TransportMode transportMode)
+void arrivalSuspected(PIOTripSegment tripSegment);
 ```
 
 ### Vehicle Parked
@@ -84,7 +86,7 @@ void vehicleParked(Location parkedLocation, long startTime, long endTime, Transp
 ```
 You should update it to:
 ```java
- void arrivedAtLocation(Location arrivalLocation, long departureTime, long arrivalTime, TransportMode transportMode)
+void arrived(PIOTripSegment tripSegment)
 ```
 
 ### Searching Parking
@@ -103,6 +105,16 @@ void newLocationReceived(Location location)
 You should update it to:
 ```java
 void didUpdateLocation(Location location)
+```
+### Transportation Mode
+You should add this:
+```java
+void transportationMode(TransportationMode transportationMode);
+```
+### Activation Failed
+You should remove this:
+```java
+void activationFailed(int errorCode);
 ```
 
 ## AndroidManifest Tags 
@@ -166,4 +178,4 @@ You should update it to:
     </intent-filter>
 </receiver>
 ```
-
+_For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment)._
