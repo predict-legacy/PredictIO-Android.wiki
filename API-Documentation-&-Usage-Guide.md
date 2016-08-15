@@ -153,6 +153,30 @@ Call this method within onCreate() of Application class. This notifies predict.i
  PredictIO.getInstance(context).setAppOnCreate(ApplicationInstance);
 ```
 
+### Deprecated & Removed
+The following deprecated methods have been removed.
+
+##### Restart
+```java
+/**
+ * This method restarts tracker after a reboot of device
+ * This method has been deprecated since 2.1
+ */
+ void restart()
+```
+##### isEnabled
+```java
+/**
+ * This method determines whether tracker is enabled or not
+ * This does not mean that tracker is actually running but it is not in active state
+ * due to GPS is off or some other missing requirement.
+ * This method has been deprecated since 2.1, to check running state refer to isTrackerRunning();
+ *
+ * @return true: if predict.io is enabled else false
+ */
+ boolean isEnabled()
+```
+
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and current transportation mode.
  
