@@ -10,8 +10,8 @@
 ##### Instantiate predict.io
 Here we instantiate predict.io, set the callbacks.
 ```java
-// Implement PredictIOInterface in your class which extends Application class and instantiate predict.io object.
-public class YOUR_APPLICATION_CLASS extends Application implements PredictIOInterface {
+// Implement PredictIOListener in your class which extends Application class and instantiate predict.io object.
+public class YOUR_APPLICATION_CLASS extends Application implements PredictIOListener {
 
  @Override
  public void onCreate() {
@@ -24,23 +24,23 @@ public class YOUR_APPLICATION_CLASS extends Application implements PredictIOInte
  }
 ```
 ##### Start predict.io
-This starts predict.io if the API-Key is set, otherwise it returns an error in PredictIOInterface.activationFailed(int errorCode).  
+This starts predict.io if the API-Key is set, otherwise it returns an Error.
 
 ```java
 /**
- * Starts the predict.io Tracker.
- * This method will validate the API KEY (Asynchronously), incase of failure
- * activationFailed method (of PredictIOInterface) will be called with appropriate error code
+ * This method starts predict.io tracker, it will validate the API KEY (Asynchronously),
+ * if predict.io activated successfully 'onActivated' method of PIOActivationListener will be
+ * invoked otherwise 'onActivationFailed' method will be invoked with appropriate error code.
  *
  * @throws Exception with message "Google Play Services Error" if Google Play services are not installed
  *                   with message "Permission is not granted by user." if required dangerous permission is not granted.
  */
  @RequiresPermission(allOf = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION})
- void start();
+ void start(PIOActivationListener activationListener);
 ```
 ###### Sample code
 ```java
- PredictIO.getInstance(context).start();
+ PredictIO.getInstance(context).start(PIOActivationListenerInstance);
 ```
 ##### Stop predict.io
 Stops predict.io tracker and reset tracker state
@@ -88,7 +88,7 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 #### Overview
 * predict.io Precision – High precision mode, provides better results but uses more battery.
 * predict.io Precision Status - Shows whether predict.io is active in high precision mode or low precision mode.
-* predict.io Interface Callbacks  - Set predict.io's callbacks
+* predict.io Listener Callbacks  - Set predict.io's callbacks
 * predict.io Notify  - Notifies predict.io that app has initialized.
 
 #### Details
@@ -102,7 +102,7 @@ It can be set any time, but will also reset predict.io state.
  *
  * @param PrecisionMode
  */
- void setPrecision(PrecisionMode)
+ void setPrecision(PrecisionMode precisionMode)
 ```
 ###### Sample code
 ```java
@@ -124,19 +124,19 @@ Use this method to verify if predict.io is active in high precision mode or low 
  PredictIO.getInstance(context).getPrecision();
 ```
 
-##### predict.io Interface Callbacks
-Instance of implemented PredictIOInterface must be set to receive  predict.io events
+##### predict.io Listener Callbacks
+Instance of implemented PredictIOListener must be set to receive predict.io events
 ```java
 /**
- * Instance of implemented PredictIOInterface must be set to receive  predict.io events
+ * Instance of implemented PredictIOListener must be set to receive predict.io events
  *
- * @param listener Object which implements PredictIOInterface
+ * @param listener Object which implements PredictIOListener
  */
- void setListener(PredictIOInterface)
+ void setListener(PredictIOListener predictIOListener)
 ```
 ###### Sample code
 ```java
- PredictIO.getInstance(context).setListener(PredictIOInterfaceInstance);
+ PredictIO.getInstance(context).setListener(PredictIOListenerInstance);
 ```
 
 ##### predict.io Notify
@@ -153,28 +153,45 @@ Call this method within onCreate() of Application class. This notifies predict.i
  PredictIO.getInstance(context).setAppOnCreate(ApplicationInstance);
 ```
 
+### PIOTripSegment
+PIOTripSegment represents a trip segment that contains departureLocation, arrivalLocation, departureTime, arrivalTime and transportationMode.
+ 
+```java
+ // Start time of the trip
+ public final Date departureTime;
+ // Location from where the user departed
+ public final Location departureLocation;
+ // Stop time of the trip
+ public final Date arrivalTime;
+ // Location where the user arrived and ended the trip
+ public final Location arrivalLocation;
+ // Mode of transport
+ public final TransportationMode transportationMode;
+```
+
 ### SDK Callbacks
 #### Overview
-* departedLocation - Invoked when the user has just departed.
+* departed - Invoked when the user has just departed.
 * departureCanceled - Invoked when the last departure event is unable to validate.
-* arrivalSuspectedFromLocation - Invoked when predict.io suspects that the user has just arrived.
-* arrivedAtLocation -  Invoked when the user has just arrived at the destination.
+* arrivalSuspected - Invoked when predict.io suspects that the user has just arrived.
+* arrived -  Invoked when the user has just arrived at the destination.
 * searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
 * didUpdateLocation - Invoked when new location information is received from location services.
-* activationFailed -  Invoked when predict.io receives new location from its location provider
+* transportationMode -  Invoked when predict.io detects transportation mode
 
 ####Details
-##### Departed location
+##### Departed
 This method is invoked when predict.io detects that the user has just departed
 ```java
 /** 
  * This method is invoked when predict.io detects that the user has just departed 
  * from their location and started a new trip
- * @param departureLocation: Location from where the user departed
- * @param departureTime: Start time of the trip
- * @param transportMode: Mode of transport
+ *
+ * @param tripSegment PIOTripSegment have departed event information
+ *                    departureLocation: The Location from where the user departed
+ *                    departureTime: Start time of the trip
  */
- void departedLocation(Location departureLocation, long departureTime, TransportMode transportMode);
+void departed(PIOTripSegment tripSegment);
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
@@ -186,7 +203,7 @@ This method is invoked when predict.io is unable to validate the last departure 
  */
  void departureCanceled();
 ```
-##### Arrival suspected from location
+##### Arrival suspected
 This method is invoked when predict.io suspects that the user has just arrived
 ```java
 /** 
@@ -194,26 +211,30 @@ This method is invoked when predict.io suspects that the user has just arrived
  * at their location and ended a trip
  * Most of the time it is followed by a confirmed arrivedAtLocation event
  * If you only need confirmed arrival events, use arrivedAtLocation method (below) instead
- * @param departureLocation: Location where the user departed
- * @param arrivalLocation: Location where the user arrived and ended the trip
- * @param departureTime: Start time of trip
- * @param arrivalTime: Stop time of trip
- * @param transportMode: Mode of transport
+ *
+ * @param tripSegment: PIOTripSegment have arrived event information
+ *                     departureLocation: The Location from where the user departed
+ *                     arrivalLocation: The Location where the user arrived and ended the trip
+ *                     departureTime: Start time of trip
+ *                     arrivalTime: Stop time of trip
+ *                     transportationMode: Mode of transportation
  */
- void arrivalSuspectedFromLocation(Location arrivalLocation, long departureTime, long arrivalTime, TransportMode transportMode);
+ void arrivalSuspected(PIOTripSegment tripSegment);
 ```
-##### Arrived at location
+##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```java
 /** 
  * This method is invoked when predict.io detects that the user has just arrived at destination
- * @param arrivalLocation: Location where the user arrived and ended a trip
- * @param departureLocation: Location from where the user departed
- * @param departureTime: Start time of trip
- * @param arrivalTime: Stop time of trip
- * @param transportMode: Mode of transport
+ *
+ * @param tripSegment: PIOTripSegment have arrived event information
+ *                     departureLocation: The Location from where the user departed
+ *                     arrivalLocation: The Location where the user arrived and ended the trip
+ *                     departureTime: Start time of trip
+ *                     arrivalTime: Stop time of trip
+ *                     transportationMode: Mode of transportation
  */
- void arrivedAtLocation(Location arrivalLocation, long departureTime, long arrivalTime, TransportMode transportMode);
+ void arrived(PIOTripSegment tripSegment);
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
@@ -221,6 +242,7 @@ This method is invoked when predict.io detects that the user is searching for a 
 /** 
  * This method is invoked when predict.io detects that the user is searching for a 
  * parking space around a specific location
+ *
  * @param location: Location where predict.io identifies that user is searching for a parking space
  */
  void searchingInPerimeter(Location location);
@@ -232,35 +254,19 @@ This method is invoked when new location information is received from location s
  * This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating new location manager
  * Since, it is not recommended to use multiple location managers in a single app
+ *
  * @param location: New location
  */
  void didUpdateLocation(Location location);
 ```
-##### Activation Failed
-This method is called when there is any failure in activation of predict.io [Error codes for GoogleApiClient](https://developers.google.com/android/reference/com/google/android/gms/common/ConnectionResult)
 
+##### Transportation Mode
+This method is invoked when predict.io detects transportation mode
 ```java
 /**
- *This is invoked when there is any failure in activation of predict.io
- * @param errorCode 
- *  -> Error codes for GoogleApiClient
- *  SERVICE_MISSING = 1;
- *  SERVICE_VERSION_UPDATE_REQUIRED = 2;
- *  SERVICE_DISABLED = 3;
- *  SIGN_IN_REQUIRED = 4;
- *  INVALID_ACCOUNT = 5;
- *  RESOLUTION_REQUIRED = 6;
- *  NETWORK_ERROR = 7;
- *  INTERNAL_ERROR = 8;
- *  SERVICE_INVALID = 9; DEVELOPER_ERROR = 10;
- *  LICENSE_CHECK_FAILED = 11;
- *  DATE_INVALID = 12;
- *  CANCELED = 13;
- *  TIMEOUT = 14;
- *  INTERRUPTED = 15;
- *  DRIVE_EXTERNAL_STORAGE_REQUIRED = 1500;
- *  -> Other Error Codes
- *  API_KEY_AUTHENTICATION_FAILED = 401;
+ * This method is invoked when predict.io detects transportation mode
+ *
+ * @param: transportationMode: Mode of transportation
  */
- void activationFailed(int errorCode);
+ void transportationMode(TransportationMode transportationMode);
 ```
