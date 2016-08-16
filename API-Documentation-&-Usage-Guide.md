@@ -58,16 +58,20 @@ Stops predict.io tracker and reset tracker state
 This method returns the status of predict.io, predictIOStatus (i.e. if it is active or not).
 ```java
 /**
- * Use this method to verify if Tracker is active or not
+ * This method returns predict.io's status, PredictIOStatus (i.e. if it is active or not).
  *
- * @return true, if predict.io tracker is in running state otherwise false
+ * @return PredictIOStatus which represents the current predict.io state.
+ * ACTIVE: predict.io is in a working/running state.
+ * LOCATION_DISABLED: predict.io is not in a working state, GPS is disabled from location settings.
+ * AIRPLANE_MODE_ENABLED: predict.io is not in a working state, Airplane mode is enabled in settings.
+ * INSUFFICIENT_PERMISSION: predict.io has not been authorized by user to use location services at any time.
+ * IN_ACTIVE: predict.io has not been started. It is in inactive state.
  */
-
- boolean isTrackerRunning();
+ PredictIOStatus getStatus();
 ```
 ###### Sample code
 ```java
- PredictIO.getInstance(context).isTrackerRunning();  
+ PredictIO.getInstance(context).getStatus();  
 ```
 ##### Device Identifier
 An alphanumeric string that uniquely identifies a device to predict.io.
