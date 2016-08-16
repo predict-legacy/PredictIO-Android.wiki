@@ -153,7 +153,7 @@ Call this method within onCreate() of Application class. This notifies predict.i
  PredictIO.getInstance(context).setAppOnCreate(ApplicationInstance);
 ```
 
-### Deprecated & Removed
+#### Deprecated & Removed Methods
 The following deprecated methods have been removed.
 
 ##### Restart
@@ -199,12 +199,12 @@ public class PIOTripSegment {
 ### SDK Callbacks
 #### Overview
 * departed - Invoked when the user has just departed.
+* departureCanceled - Invoked when the last departure event is unable to validate.
+* transportationMode -  Invoked when predict.io detects transportation mode
 * arrivalSuspected - Invoked when predict.io suspects that the user has just arrived.
 * arrived -  Invoked when the user has just arrived at the destination.
-* transportationMode -  Invoked when predict.io detects transportation mode
 * searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
 * didUpdateLocation - Invoked when new location information is received from location services.
-* departureCanceled - Invoked when the last departure event is unable to validate.
 
 ####Details
 ##### Departed
@@ -219,6 +219,29 @@ This method is invoked when predict.io detects that the user has just departed
  *                    departureTime: Start time of the trip
  */
 void departed(PIOTripSegment tripSegment);
+```
+##### Departure canceled
+This method is invoked when predict.io is unable to validate the last departure event.
+```java
+/** 
+ * This method is invoked when predict.io is unable to validate the last departure event. 
+ * This can be due to invalid data received from sensors or the trip amplitude. 
+ * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 1km
+ */
+ void departureCanceled();
+```
+##### Transportation mode
+This method is invoked when predict.io detects transportation mode
+```java
+/**
+ * This method is invoked when predict.io detects transportation mode
+ *
+ * @param tripSegment: PIOTripSegment have departed event and mode of transportation information
+ *                     departureLocation: The Location from where the user departed
+ *                     departureTime: Start time of trip
+ *                     transportationMode: Mode of transportation
+ */
+ void transportationMode(PIOTripSegment tripSegment);
 ```
 ##### Arrival suspected
 This method is invoked when predict.io suspects that the user has just arrived
@@ -253,19 +276,6 @@ This method is invoked when predict.io detects that the user has just arrived at
  */
  void arrived(PIOTripSegment tripSegment);
 ```
-##### Transportation mode
-This method is invoked when predict.io detects transportation mode
-```java
-/**
- * This method is invoked when predict.io detects transportation mode
- *
- * @param tripSegment: PIOTripSegment have departed event and mode of transportation information
- *                     departureLocation: The Location from where the user departed
- *                     departureTime: Start time of trip
- *                     transportationMode: Mode of transportation
- */
- void transportationMode(PIOTripSegment tripSegment);
-```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
 ```java
@@ -288,14 +298,4 @@ This method is invoked when new location information is received from location s
  * @param location: New location
  */
  void didUpdateLocation(Location location);
-```
-##### Departure canceled
-This method is invoked when predict.io is unable to validate the last departure event.
-```java
-/** 
- * This method is invoked when predict.io is unable to validate the last departure event. 
- * This can be due to invalid data received from sensors or the trip amplitude. 
- * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 1km
- */
- void departureCanceled();
 ```
