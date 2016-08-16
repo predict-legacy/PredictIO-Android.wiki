@@ -2,8 +2,6 @@ predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delig
 
 This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
 
-_In predict.io 3.0 instead of multiple parameters we are using PIOTripSegment object, for more details [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment)._
-
 ## Instantiate SDK
 To initiate the SDK and setting up Listener. 
 ```java
@@ -51,7 +49,7 @@ PredictIOListener
 ```
 
 ## Listener Methods 
-We also changed the callbacks of SDK. Below is the list of changed function.
+We have changed the call back functions of SDK, instead of multiple parameters we are using PIOTripSegment object and we also detect the transportation mode which is provided in separate SDK call back function, for more details on PIOTripSegment [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment). Below is the list of changed functions.
 
 ### Vacated Parking
 ```java
