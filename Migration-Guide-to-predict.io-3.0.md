@@ -1,139 +1,151 @@
-predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for Android, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
+predict.io 3.0 is a major release of the previously known ParkTAG SDK, an SDK used to build a parking app for Android. The new structure of the SDK, opens up a wide range of new use cases outside parking.
 
-This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
+As a major release, following semantic versioning conventions, version 3.0 introduces several changes with its new architecture.
 
-## Instantiate SDK
-To initiate the SDK and setting up Listener. 
+This guide is provided in order to ease the transition for existing applications using ParkTAG 2.x to the latest SDK version, as well as explain the new design and structure.
+
+## Instantiate the SDK
+To initiate the SDK and setting up the listener you used this so far: 
 ```java
 Parktag parktag = Parktag.getInstance(getApplicationContext());
 parktag.setAppOnCreate(this);
 parktag.setListener(parktagInterfaceInstance);	
 ```
-You should update it to:
+You have to update it to:
 ```java
 PredictIO predictIO = PredictIO.getInstance(getApplicationContext());
 predictIO.setAppOnCreate(this);
 predictIO.setListener(predictIOListenerInstance);
 ```
 
-## Starting SDK
-To start SDK.
+## Starting the SDK
+To start the SDK you used this so far:
 ```java
 Parktag instance = Parktag.getInstance(context);
 instance.start();
 ```
-You should update it to:
+You have to update it to:
 ```java
 PredictIO instance = PredictIO.getInstance(context);  
 instance.start(PIOActivationListenerInstance);
 ```
 
-## Stop SDK
-To stop SDK.
+## Stop the SDK
+To stop the SDK you used this so far:
 ```java
 Parktag.getInstance(context).stop();
 ```
-You should update it to:
+You have to update it to:
 ```java
 PredictIO.getInstance(context).stop();  
 ```
 
-## Implementing Listener
-We've changed the Listener of our SDK.
+## Implementing the Listener
+We've changed the listener of our SDK.
 ```java
 ParktagInterface
 ```
-You should update it to:
+You have to update it to:
 ```java
 PredictIOListener
 ```
 
 ## Listener Methods 
-We have changed the call back functions of SDK, instead of multiple parameters we are using PIOTripSegment object and we also detect the transportation mode which is provided in separate SDK call back function, for more details on PIOTripSegment [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment). Below is the list of changed functions.
+We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function. For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment). 
+
+Below you find the list of changed functions and how to update them.
 
 ### Vacated Parking
+If you used this so far:
 ```java
 void vacatedParking(Location startLocation, long timeOfDetection, TransportMode transportMode)
 ```
-You should update it to:
+You have to update it to:
 ```java
 void departed(PIOTripSegment tripSegment)
 ```
 
 ### Vacated Parking Canceled
+If you used this so far:
 ```java
 void vacatedParkingCanceled()
 ```
-You should update it to:
+You have to update it to:
 ```java
 void departureCanceled()
 ```
 
 ### Vehicle Parked Suspected
+If you used this so far:
 ```java
 void vehicleParkedSuspected(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
 ```
-You should update it to:
+You have update it to:
 ```java
 void arrivalSuspected(PIOTripSegment tripSegment);
 ```
 
 ### Vehicle Parked
+If you used this so far:
 ```java
 void vehicleParked(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
 ```
-You should update it to:
+You have to update it to:
 ```java
 void arrived(PIOTripSegment tripSegment)
 ```
 
 ### Searching Parking
+If you used this so far:
 ```java
 void lookingForParking(Location location)
 ```
-You should update it to:
+You have to update it to:
 ```java
 void searchingInPerimeter(Location location)
 ```
 
 ###  Did Update Location
+If you used this so far:
 ```java
 void newLocationReceived(Location location)
 ```
-You should update it to:
+You have to update it to:
 ```java
 void didUpdateLocation(Location location)
 ```
 ### Transportation Mode
-You should add this:
+To use the transportation mode, you have to add this:
 ```java
 void transportationMode(TransportationMode transportationMode);
 ```
 ### Activation Failed
-You should remove this:
+You have to remove this:
 ```java
 void activationFailed(int errorCode);
 ```
 
 ## AndroidManifest Tags 
-Update following tags
+Update the following tags
 
 ### Meta Data
+If you used this so far:
 ```xml
 <meta-data android:name="mobi.parktag.sdk.api.key" android:value="YOUR_API_KEY" />
 ```
-You should update it to:
+You have to update it to:
 ```xml
 <meta-data android:name="io.predict.sdk.API_KEY" android:value="YOUR_API_KEY" />
 ```
 ### Service tags
+If you used this so far:
 ```xml
 <service android:name="mobi.parktag.sdk.detection.services.ParktagCellManager" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagService" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagLocationManager" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagComService" android:exported="false" />
 ```
-You should update it to:
+You have to update it to:
 ```xml
 <service android:name="io.predict.sdk.detection.services.PIOMainService" android:exported="false" />
 <service android:name="io.predict.sdk.detection.services.PIOUtilService" android:exported="false" />
@@ -141,6 +153,7 @@ You should update it to:
 <service android:name="io.predict.sdk.detection.services.PIOComService" android:exported="false" />
 ```
 ### Receiver tags
+If you used this so far:
 ```xml
 <receiver android:name="mobi.parktag.sdk.detection.recievers.ParktagReceiver" >
     <intent-filter>
@@ -158,7 +171,7 @@ You should update it to:
     </intent-filter>
 </receiver>
 ```
-You should update it to:
+You have to update it to:
 ```xml
 <receiver android:name="io.predict.sdk.detection.receivers.PIOReceiver">
     <intent-filter>
