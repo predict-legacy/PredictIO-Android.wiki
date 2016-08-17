@@ -1,10 +1,10 @@
 ### Setting up the SDK
 #### Overview
-* Instantiate predict.io - Instantiate predict.io and setup the callbacks.
-* Start predict.io - Start getting callbacks from predict.io. 
-* Stop predict.io - Stop getting callbacks from predict.io.
-* Get predict.io status - Check status of predict.io, whether it is active or not.
-* Get device identifier - An alphanumeric string that uniquely identifies a device to predict.io.
+* [Instantiate predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#instantiate-predictio) - Instantiate predict.io and setup the callbacks.
+* [Start predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#start-predictio) - Start getting callbacks from predict.io. 
+* [Stop predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#stop-predictio) - Stop getting callbacks from predict.io.
+* [Get predict.io status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
+* [Get the device identifier](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 
 #### Details
 ##### Instantiate predict.io
@@ -90,10 +90,10 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 
 ### SDK Methods
 #### Overview
-* predict.io Precision – High precision mode, provides better results but uses more battery.
-* predict.io Precision Status - Shows whether predict.io is active in high precision mode or low precision mode.
-* predict.io Listener Callbacks  - Set predict.io's callbacks
-* predict.io Notify  - Notifies predict.io that app has initialized.
+* [predict.io Precision](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision) – High precision mode, provides better results but uses more battery.
+* [predict.io Precision Status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
+* [predict.io Listener Callbacks](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-listener-callbacks)  - Set predict.io's callbacks
+* [predict.io Notify](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-notify)  - Notifies predict.io that app has initialized.
 
 #### Details
 ##### predict.io Precision 
@@ -182,7 +182,7 @@ The following deprecated methods have been removed.
 ```
 
 ### PIOTripSegment
-PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and current transportation mode.
+PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
  
 ```java
 public class PIOTripSegment {
@@ -202,13 +202,13 @@ public class PIOTripSegment {
 
 ### SDK Callbacks
 #### Overview
-* departed - Invoked when the user has just departed.
-* departureCanceled - Invoked when the last departure event is unable to validate.
-* transportationMode -  Invoked when predict.io detects transportation mode
-* arrivalSuspected - Invoked when predict.io suspects that the user has just arrived.
-* arrived -  Invoked when the user has just arrived at the destination.
-* searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
-* didUpdateLocation - Invoked when new location information is received from location services.
+* [Departed](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#departed) - Invoked when the user has just departed.
+* [DepartureCanceled](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [TransportationMode](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#transportation-mode) -  Invoked when predict.io detects transportation mode
+* [ArrivalSuspected](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Arrived](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#arrived) -  Invoked when the user has just arrived at the destination.
+* [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 ####Details
 ##### Departed
@@ -218,7 +218,7 @@ This method is invoked when predict.io detects that the user has just departed
  * This method is invoked when predict.io detects that the user has just departed 
  * from their location and started a new trip
  *
- * @param tripSegment PIOTripSegment have departed event information
+ * @param tripSegment PIOTripSegment contains "departed" event information
  *                    departureLocation: The Location from where the user departed
  *                    departureTime: Start time of the trip
  */
@@ -235,12 +235,12 @@ This method is invoked when predict.io is unable to validate the last departure 
  void departureCanceled();
 ```
 ##### Transportation mode
-This method is invoked when predict.io detects transportation mode
+This method is invoked when predict.io detects a transportation mode
 ```java
 /**
- * This method is invoked when predict.io detects transportation mode
+ * This method is invoked when predict.io detects a transportation mode
  *
- * @param tripSegment: PIOTripSegment have departed event and mode of transportation information
+ * @param tripSegment: PIOTripSegment contains "transportation mode" event information
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Start time of trip
  *                     transportationMode: Mode of transportation
@@ -271,7 +271,7 @@ This method is invoked when predict.io detects that the user has just arrived at
 /** 
  * This method is invoked when predict.io detects that the user has just arrived at destination
  *
- * @param tripSegment: PIOTripSegment have arrived event information
+ * @param tripSegment: PIOTripSegment contains "arrived" event information
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Start time of trip
  *                     arrivalLocation: The Location where the user arrived and ended the trip
@@ -281,7 +281,7 @@ This method is invoked when predict.io detects that the user has just arrived at
  void arrived(PIOTripSegment tripSegment);
 ```
 ##### Searching in perimeter
-This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
+This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```java
 /** 
  * This method is invoked when predict.io detects that the user is searching for a 
@@ -296,8 +296,7 @@ This method is invoked when new location information is received from location s
 ```java
 /** 
  * This is invoked when new location information is received from location services
- * Implemented this method if you need raw GPS data, instead of creating new location manager
- * Since, it is not recommended to use multiple location managers in a single app
+ * Implemented this method if you need raw GPS data, instead of creating a new location manager, as it is not recommended to use multiple location managers in a single app
  *
  * @param location: New location
  */
