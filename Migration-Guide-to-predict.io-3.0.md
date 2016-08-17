@@ -10,18 +10,7 @@ This guide is provided in order to ease the transition for existing applications
 - [Stop the SDK](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#stop-the-sdk)
 - [Implementing the Listener](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#implementing-the-listener)
 - [Listener Methods](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#listener-methods)
-  - [Vacated Parking](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#vacated-parking)
-  - [Vacated Parking Canceled](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#vacated-parking-canceled)
-  - [Vehicle Parked Suspected](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#vehicle-parked-suspected)
-  - [Vehicle Parked](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#vehicle-parked)
-  - [Searching Parking](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#searching-parking)
-  - [Did Update Location](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#did-update-location)
-  - [Transportation Mode](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#transportation-mode)
-  - [Activation Failed](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#activation-failed)
 - [AndroidManifest Tags](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#androidmanifest-tags)
-  - [Meta Data](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#meta-data)
-  - [Service tags](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#service-tags)
-  - [Receiver tags](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0/_edit#receiver-tags)
 
 ## Instantiate the SDK
 To initiate the SDK and setting up the listener you used this so far: 
