@@ -1,5 +1,5 @@
 ## Integration Steps
-Please follow these steps in order to integrate PredictIO SDK in your project.
+Please follow these steps in order to integrate predict.io in your project.
 
 In order to use the library (Gradle dependency)
 - Add the following to your project level build.gradle:
@@ -13,12 +13,12 @@ allprojects {
 - Add this to your app build.gradle:
 ```gradle
 dependencies {
-    compile 'com.google.android.gms:play-services-location:9.0.1'
-    compile 'com.google.android.gms:play-services-base:9.0.1'
+    compile 'com.google.android.gms:play-services-location:9.2.1'
+    compile 'com.google.android.gms:play-services-base:9.2.1'
     compile 'io.predict:predict-io:3.0.0'
 }
 ```
->  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.0.1, otherwise there is a high possibility of getting errors.
+>  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.2.1, otherwise there is a high possibility of getting errors.
 
 - Add following tags in **AndroidManifest.xml**  
 
