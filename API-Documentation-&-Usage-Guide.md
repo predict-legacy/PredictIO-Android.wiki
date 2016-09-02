@@ -94,7 +94,7 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 * [predict.io Precision Status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
 * [predict.io Listener Callbacks](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-listener-callbacks)  - Set predict.io's callbacks
 * [predict.io Notify](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-notify)  - Notifies predict.io that app has initialized.
-* [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-%26-Usage-Guide/_edit#predictio-search)  - Enable/disable searching in perimeter for parking.
+* [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-search)  - Enable/disable searching in perimeter for parking.
 
 #### Details
 ##### predict.io Precision 
