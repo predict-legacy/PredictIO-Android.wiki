@@ -94,6 +94,7 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 * [predict.io Precision Status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
 * [predict.io Listener Callbacks](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-listener-callbacks)  - Set predict.io's callbacks
 * [predict.io Notify](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-notify)  - Notifies predict.io that app has initialized.
+* [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-%26-Usage-Guide/_edit#predictio-search)  - Enable/disable searching in perimeter for parking.
 
 #### Details
 ##### predict.io Precision 
@@ -155,6 +156,35 @@ Call this method within onCreate() of Application class. This notifies predict.i
 ###### Sample code
 ```java
  PredictIO.getInstance(context).setAppOnCreate(ApplicationInstance);
+```
+
+##### predict.io Search
+Use this method to enable/disable searching in perimeter.
+```java
+/**
+ * Enable/disable searching for parking
+ * 
+ * @param enabled
+ */
+ void enableSearchingInPerimeter(boolean enabled)
+```
+###### Sample code
+```java
+ PredictIO.getInstance(context).enableSearchingInPerimeter(true);
+```
+
+Use this method to verify if predict.io searching in perimeter is enabled or not.
+```java
+/**
+ * Use this method to verify if predict.io searching in perimeter is enabled or not
+ *
+ * @return true if search is enabled otherwise false
+ */
+ public boolean isSearchingInPerimeterEnabled()
+```
+###### Sample code
+```java
+boolean isSearchingEnabled = PredictIO.getInstance(context).isSearchingInPerimeterEnabled();
 ```
 
 #### Deprecated & Removed Methods
