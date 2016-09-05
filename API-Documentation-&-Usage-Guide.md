@@ -332,3 +332,33 @@ This method is invoked when new location information is received from location s
  */
  void didUpdateLocation(Location location);
 ```
+
+## Local Broadcast
+These local broadcast actions/events triggered by predict.io. 
+
+```java
+public class PredictIO {
+
+    public static final String DEPARTED_EVENT = "DEPARTED_EVENT";
+    public static final String DEPARTURE_CANCELED_EVENT = "DEPARTURE_CANCELED_EVENT";
+    public static final String ARRIVAL_SUSPECTED_EVENT = "ARRIVAL_SUSPECTED_EVENT";
+    public static final String ARRIVED_EVENT = "ARRIVED_EVENT";
+    public static final String SEARCHING_PARKING_EVENT = "SEARCHING_PARKING_EVENT";
+    public static final String TRANSPORTATION_MODE_EVENT = "TRANSPORTATION_MODE_EVENT";
+ ...
+}
+```
+
+##### Sample codes
+The param of particular PredictIOListener methods are sent by intent as a Parcelable (PIOTripSegment/Location) object and can be fetched from the intent.
+
+###### For events with PIOTripSegment (departed, arrivalSuspected, arrived, transportationMode)
+```java
+String intentAction = intent.getAction();
+PIOTripSegment pioTripSegment = intent.getParcelableExtra("PIOTripSegment");
+```
+###### For events with Location (searchingInPerimeter, didUpdateLocation)
+```java
+String intentAction = intent.getAction();
+PIOTripSegment pioTripSegment = intent.getParcelableExtra("Location");
+```
