@@ -212,11 +212,13 @@ The following deprecated methods have been removed.
 ```
 
 ### PIOTripSegment
-PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
+PIOTripSegment represents a trip segment that contains UUID, departure location, departure time, arrival location, arrival time and transportation mode for this segment.
  
 ```java
 public class PIOTripSegment {
 
+    // UUID
+    public final String UUID;
     // Location from where the user departed
     public final Location departureLocation;
     // Start time of the trip
