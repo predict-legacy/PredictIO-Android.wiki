@@ -15,7 +15,7 @@ allprojects {
 dependencies {
     compile 'com.google.android.gms:play-services-location:9.2.1'
     compile 'com.google.android.gms:play-services-base:9.2.1'
-    compile 'io.predict:predict-io:3.0.1'
+    compile 'io.predict:predict-io:3.0.0'
 }
 ```
 >  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.2.1, otherwise there is a high possibility of getting errors.
