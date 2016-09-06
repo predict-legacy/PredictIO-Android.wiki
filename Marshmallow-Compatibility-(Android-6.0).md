@@ -13,4 +13,4 @@ android {
   - For Lollipop or below devices, all permissions will be granted by default and predict.io will run normally too.
 
 
-> If a Marshmallow or above user revokes *Location* permission from *System AppInfo Screen*, predict.io will not work properly because app will not be able to get user's location.
+> ***Note:*** If a Marshmallow or above user revokes *Location* permission from *System AppInfo Screen*, predict.io will not work properly because app will not be able to get user's location.
