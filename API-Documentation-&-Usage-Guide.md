@@ -362,5 +362,5 @@ PIOTripSegment pioTripSegment = intent.getParcelableExtra("PIOTripSegment");
 ###### For events with Location (searchingInPerimeter, didUpdateLocation)
 ```java
 String intentAction = intent.getAction();
-PIOTripSegment pioTripSegment = intent.getParcelableExtra("Location");
+Location location = intent.getParcelableExtra("Location");
 ```
