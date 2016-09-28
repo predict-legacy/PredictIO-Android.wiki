@@ -1,6 +1,6 @@
 ## Manual Integration Steps
 Please follow these steps in order to integrate predict.io in your project.
-- Copy provided [predict.io SDK JAR](https://github.com/predict-io/PredictIO-Android/tree/product_review/SDK) to your app's libs folder
+- Copy provided [predict.io SDK JAR](https://github.com/predict-io/PredictIO-Android/tree/master/SDK) to your app's libs folder
 
 - Add this to your app build.gradle:
 ```
