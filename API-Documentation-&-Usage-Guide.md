@@ -251,6 +251,7 @@ This method is invoked when predict.io detects that the user has just departed
  * from their location and started a new trip
  *
  * @param tripSegment PIOTripSegment contains "departed" event information
+ *                    UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                    departureLocation: The Location from where the user departed
  *                    departureTime: Start time of the trip
  */
@@ -273,6 +274,7 @@ This method is invoked when predict.io detects a transportation mode
  * This method is invoked when predict.io detects a transportation mode
  *
  * @param tripSegment: PIOTripSegment contains "transportation mode" event information
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Start time of trip
  *                     transportationMode: Mode of transportation
@@ -289,6 +291,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  * If you only need confirmed arrival events, use arrivedAtLocation method (below) instead
  *
  * @param tripSegment: PIOTripSegment have arrived event information
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Start time of trip
  *                     arrivalLocation: The Location where the user arrived and ended the trip
@@ -304,6 +307,7 @@ This method is invoked when predict.io detects that the user has just arrived at
  * This method is invoked when predict.io detects that the user has just arrived at destination
  *
  * @param tripSegment: PIOTripSegment contains "arrived" event information
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Start time of trip
  *                     arrivalLocation: The Location where the user arrived and ended the trip
