@@ -232,6 +232,21 @@ public class PIOTripSegment {
 }
 ```
 
+### Transportation Mode
+Transportation mode represents mode of transportation that is predicted by predict.io during the trip.
+Transport mode detection requires internet/data-connection.
+```java
+public enum TransportationMode {
+    // current transport mode is Undetermined
+    UNDETERMINED(0),
+    // current transport mode is Car
+    CAR(1),
+    // current transport mode is other than Car
+    NON_CAR(2),
+    // current transport mode is Bicycle
+    BICYCLE(3);
+}
+```
 ### SDK Callbacks
 #### Overview
 * [Departed](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#departed) - Invoked when the user has just departed.
@@ -268,7 +283,8 @@ This method is invoked when predict.io is unable to validate the last departure 
  void departureCanceled();
 ```
 ##### Transportation mode
-This method is invoked when predict.io detects a transportation mode
+This method is invoked when predict.io detects a transportation mode.
+Transport mode detection requires internet/data-connection.
 ```java
 /**
  * This method is invoked when predict.io detects a transportation mode
