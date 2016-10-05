@@ -67,14 +67,14 @@ Easy to answer! No, our SDK does not affect your app, it makes it even better.
 * Internet
 * Access Network State
 * Access Fine location
-* Access Course Location
+* Access Coarse Location
 * Activity Recognition
 * Receive Boot Completed  
 
 >  Note: Android will only prompt user for “Location” permission.
 
-# Known Issues (_This heading and content requires review_)
-* Use same version of [Google Play Services](https://developers.google.com/android/guides/overview) in the whole project which predict.io SDK is using. E.g. if predict.io SDK requires 9.0.1 than use google analytics library of 9.0.1 version as well.
+# Known Issues
+* Use same version of [Google Play Services](https://developers.google.com/android/guides/overview) in the whole project which predict.io SDK is using. E.g. if predict.io SDK requires 9.2.1 than use google analytics library of 9.2.1 version as well.
 * Make sure your app is [Compatible With Marshmallow (6.0)](https://github.com/predict-io/predict-io-android/wiki/Marshmallow-Compatibility-(Android-6.0)) devices and prompt user for required permissions before starting tracker.
 * Make sure you add [SDK Proguard Rules](https://github.com/predict-io/predict-io-android/wiki/ProGuard-Guide) in your project's Proguard file.
 * Make sure you have given your SDK key in your manifest file and also have added required permissions under manifest tag and required services and receivers under application tag.
@@ -83,7 +83,7 @@ Easy to answer! No, our SDK does not affect your app, it makes it even better.
 * Device should have internet access while SDK's start() method is invoked.
 * Power/Battery saving mode should be disabled\off in device settings.
 * Testing predict.io SDK is not possible on any emulator. 
-* If you are having any issue regarding SDK integration or callbacks, then first try to test provided [PredictIOSample](https://github.com/predict-io/predict-io-android/tree/master/PredictIOSample) (make sure you add your API key in the sample project). If issue still persist then zip and email your PredictIOSample along with your API key and APK file to us.
+* If you are having any issue regarding SDK integration or callbacks, then first try to test provided [Example](https://github.com/predict-io/PredictIO-Android/tree/master/Example) (make sure you add your API key in the example project). If issue still persist then zip and email your Example along with your API key and APK file to us.
 
 # Pricing 
 Check out our [pricing section](http://www.predict.io/pricing/) to select your plan.
