@@ -384,4 +384,5 @@ PIOTripSegment pioTripSegment = intent.getParcelableExtra("PIOTripSegment");
 String intentAction = intent.getAction();
 Location location = intent.getParcelableExtra("Location");
 ```
+##### Event callbacks flow diagram
 ![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
