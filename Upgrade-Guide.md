@@ -1,0 +1,18 @@
+This guide helps you upgrade your app across versions. It lists updates and the steps you should take to prepare your app for a migration or new version.
+
+### Upgrading from v3.0.1 to v3.0.2
+Below you find the changed function and how to update them.
+
+#### Listener Methods
+##### Vacated Parking Canceled
+If you used this so far:
+```java
+void departureCanceled()
+```
+You have to update it to:
+```java
+void departureCanceled(PIOTripSegment tripSegment)
+```
+
+### Upgrading from v3.0.0 to v3.0.1
+No changes required.
