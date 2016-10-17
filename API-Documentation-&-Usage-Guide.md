@@ -260,12 +260,20 @@ void departed(PIOTripSegment tripSegment);
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
 ```java
-/** 
- * This method is invoked when predict.io is unable to validate the last departure event. 
- * This can be due to invalid data received from sensors or the trip amplitude. 
+/**
+ * This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude.
  * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 1km
+ *
+ * @param tripSegment: PIOTripSegment contains "departure canceled" event information
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     departureLocation: The Location from where the user departed
+ *                     departureTime: Start time of trip
+ *                     arrivalLocation: The Location where the user arrived and ended the trip
+ *                     arrivalTime: Stop time of trip
+ *                     transportationMode: Mode of transportation
  */
- void departureCanceled();
+ void departureCanceled(PIOTripSegment tripSegment);
 ```
 ##### Transportation mode
 This method is invoked when predict.io detects a transportation mode.
