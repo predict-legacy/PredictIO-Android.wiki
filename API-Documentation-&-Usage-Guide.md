@@ -90,45 +90,11 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 
 ### SDK Methods
 #### Overview
-* [predict.io Precision](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision) – High precision mode, provides better results but uses more battery.
-* [predict.io Precision Status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
 * [predict.io Listener Callbacks](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-listener-callbacks)  - Set predict.io's callbacks
 * [predict.io Notify](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-notify)  - Notifies predict.io that app has initialized.
 * [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-search)  - Enable/disable searching in perimeter for parking.
 
 #### Details
-##### predict.io Precision 
-High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
-It can be set any time, but will also reset predict.io state.
-```java
-/**
- * High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
- * It can be set any time, but will also reset predict.io state.
- *
- * @param PrecisionMode
- */
- void setPrecision(PrecisionMode precisionMode)
-```
-###### Sample code
-```java
- PredictIO.getInstance(context).setPrecision(PrecisionMode.HIGH);
-```
-
-##### predict.io Precision Status
-Use this method to verify if predict.io is active in high precision mode or low precision mode
-```java
-/**
- * Use this method to verify if predict.io is active in high precision mode or low precision mode
- *
- * @return predict.io active precision mode
- */
- PrecisionMode getPrecision()
-```
-###### Sample code
-```java
- PredictIO.getInstance(context).getPrecision();
-```
-
 ##### predict.io Listener Callbacks
 Instance of implemented PredictIOListener must be set to receive predict.io events
 ```java
@@ -187,7 +153,7 @@ Use this method to verify if predict.io searching in perimeter is enabled or not
 boolean isSearchingEnabled = PredictIO.getInstance(context).isSearchingInPerimeterEnabled();
 ```
 
-#### Deprecated & Removed Methods
+#### Removed Methods
 The following deprecated methods have been removed.
 
 ##### Restart
@@ -210,10 +176,29 @@ The following deprecated methods have been removed.
  */
  boolean isEnabled()
 ```
+##### setPrecision
+```java
+/**
+ * High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
+ * It can be set any time, but will also reset predict.io state.
+ *
+ * @param PrecisionMode
+ */
+ void setPrecision(PrecisionMode precisionMode)
+```
+##### getPrecision
+```java
+/**
+ * Use this method to verify if predict.io is active in high precision mode or low precision mode
+ *
+ * @return predict.io active precision mode
+ */
+ PrecisionMode getPrecision()
+```
 
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains UUID, departure location, departure time, arrival location, arrival time and transportation mode for this segment.
- 
+
 ```java
 public class PIOTripSegment {
 
