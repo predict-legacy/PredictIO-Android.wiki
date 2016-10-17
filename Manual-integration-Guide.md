@@ -33,10 +33,9 @@ Permission tags
 <uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION" />
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 ```
 Service tags
-```xml 
+```xml
 <service
     android:name="io.predict.sdk.detection.services.PIOMainService"
     android:exported="false" />
