@@ -93,6 +93,8 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 * [predict.io Listener Callbacks](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-listener-callbacks)  - Set predict.io's callbacks
 * [predict.io Notify](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-notify)  - Notifies predict.io that app has initialized.
 * [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-search)  - Enable/disable searching in perimeter for parking.
+* [predict.io Custom Parameters](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-custom-parameters)  -
+Set custom parameters in predict.io
 
 #### Details
 ##### predict.io Listener Callbacks
@@ -152,6 +154,22 @@ Use this method to verify if predict.io searching in perimeter is enabled or not
 ```java
 boolean isSearchingEnabled = PredictIO.getInstance(context).isSearchingInPerimeterEnabled();
 ```
+##### predict.io Custom Parameters
+Use this method to set custom parameters (String key/value) in predict.io server calls
+```java
+/**
+ * To set custom parameters (String key/value) in predict.io server calls
+ *
+ * @param key   string key
+ * @param value string value
+ */
+ void setCustomParameter(String key, String value)
+```
+###### Sample code
+```java
+ PredictIO.getInstance(context).setCustomParameter("key","value");
+```
+
 
 #### Removed Methods
 The following deprecated methods have been removed.
