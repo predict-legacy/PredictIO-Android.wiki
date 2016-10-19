@@ -95,6 +95,8 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 * [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-search)  - Enable/disable searching in perimeter for parking.
 * [predict.io Custom Parameters](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-custom-parameters)  -
 Set custom parameters in predict.io
+* [predict.io Webhook URL](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-webhook-url)  -
+Set webhook URL in predict.io to receive detected events
 
 #### Details
 ##### predict.io Listener Callbacks
@@ -170,6 +172,20 @@ Use this method to set custom parameters (String key/value) in predict.io server
  PredictIO.getInstance(context).setCustomParameter("key","value");
 ```
 
+ ##### predict.io Webhook URL
+ Use this method to set webhook URL to receive predict.io detected events on it
+ ```java
+ /**
+  * Webhook URL set by the user to receive predict.io events to their own server
+  *
+  * @param url Webhook URL to receive predict.io events
+  */
+  void setWebhookURL(String url)
+ ```
+ ###### Sample code
+ ```java
+  PredictIO.getInstance(context).setWebhookURL("http://predict.io/");
+ ```
 
 #### Removed Methods
 The following deprecated methods have been removed.
