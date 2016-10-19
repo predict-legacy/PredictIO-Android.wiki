@@ -385,4 +385,4 @@ String intentAction = intent.getAction();
 Location location = intent.getParcelableExtra("Location");
 ```
 ## Event callbacks flow diagram
-![PredictIOEventsFlow](www.predict.io/GitHub/PredictIOEventsFlow.png)
+![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
