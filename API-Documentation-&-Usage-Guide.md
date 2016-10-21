@@ -303,8 +303,6 @@ This method is invoked when predict.io is unable to validate the last departure 
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Start time of trip
- *                     arrivalLocation: The Location where the user arrived and ended the trip
- *                     arrivalTime: Stop time of trip
  *                     transportationMode: Mode of transportation
  */
  void departureCanceled(PIOTripSegment tripSegment);
