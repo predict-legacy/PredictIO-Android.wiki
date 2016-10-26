@@ -1,7 +1,7 @@
 ### Setting up the SDK
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#instantiate-predictio) - Instantiate predict.io and setup the callbacks.
-* [Start predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#start-predictio) - Start getting callbacks from predict.io. 
+* [Start predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#start-predictio) - Start getting callbacks from predict.io.
 * [Stop predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#stop-predictio) - Stop getting callbacks from predict.io.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
@@ -77,7 +77,7 @@ This method returns the status of predict.io, predictIOStatus (i.e. if it is act
 An alphanumeric string that uniquely identifies a device to predict.io.
 ```java
 /**
- * Use this method to get unique id(Identifier) assigned to each device by predict.io 
+ * Use this method to get unique id(Identifier) assigned to each device by predict.io
  *
  * @return UUID
  */
@@ -133,7 +133,7 @@ Use this method to enable/disable searching in perimeter.
 ```java
 /**
  * Enable/disable searching for parking
- * 
+ *
  * @param enabled
  */
  void enableSearchingInPerimeter(boolean enabled)
@@ -160,7 +160,7 @@ boolean isSearchingEnabled = PredictIO.getInstance(context).isSearchingInPerimet
 Use this method to set custom parameters (String key/value) in predict.io server calls
 ```java
 /**
- * To set custom parameters (String key/value) in predict.io server calls
+ * Set custom parameters which can then be sent to a user defined webhook url
  *
  * @param key   string key
  * @param value string value
@@ -173,12 +173,14 @@ Use this method to set custom parameters (String key/value) in predict.io server
 ```
 
  ##### predict.io Webhook URL
- Use this method to set webhook URL to receive predict.io detected events on it
+ Use this method to set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+
  ```java
  /**
-  * Webhook URL set by the user to receive predict.io events to their own server
+  * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+  * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
   *
-  * @param url Webhook URL to receive predict.io events
+  * @param url to receive detected events
   */
   void setWebhookURL(String url)
  ```
@@ -280,8 +282,8 @@ public enum TransportationMode {
 ##### Departed
 This method is invoked when predict.io detects that the user has just departed
 ```java
-/** 
- * This method is invoked when predict.io detects that the user has just departed 
+/**
+ * This method is invoked when predict.io detects that the user has just departed
  * from their location and started a new trip
  *
  * @param tripSegment PIOTripSegment contains "departed" event information
@@ -325,8 +327,8 @@ Transport mode detection requires internet/data-connection.
 ##### Arrival suspected
 This method is invoked when predict.io suspects that the user has just arrived
 ```java
-/** 
- * This method is invoked when predict.io suspects that the user has just arrived 
+/**
+ * This method is invoked when predict.io suspects that the user has just arrived
  * at their location and ended a trip
  * Most of the time it is followed by a confirmed arrivedAtLocation event
  * If you only need confirmed arrival events, use arrivedAtLocation method (below) instead
@@ -344,7 +346,7 @@ This method is invoked when predict.io suspects that the user has just arrived
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```java
-/** 
+/**
  * This method is invoked when predict.io detects that the user has just arrived at destination
  *
  * @param tripSegment: PIOTripSegment contains "arrived" event information
@@ -360,8 +362,8 @@ This method is invoked when predict.io detects that the user has just arrived at
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```java
-/** 
- * This method is invoked when predict.io detects that the user is searching for a 
+/**
+ * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
  *
  * @param location: Location where predict.io identifies that user is searching for a parking space
@@ -371,7 +373,7 @@ This method is invoked when predict.io detects that the user is searching for a 
 ##### Did update location
 This method is invoked when new location information is received from location services
 ```java
-/** 
+/**
  * This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager, as it is not recommended to use multiple location managers in a single app
  *
@@ -381,7 +383,7 @@ This method is invoked when new location information is received from location s
 ```
 
 ## Local Broadcast
-These local broadcast actions/events triggered by predict.io. 
+These local broadcast actions/events triggered by predict.io.
 
 ```java
 public class PredictIO {
