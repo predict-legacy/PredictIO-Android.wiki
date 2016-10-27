@@ -67,6 +67,7 @@ Easy to answer! No, our SDK does not affect your app, it makes it even better.
 * Internet
 * Access Network State
 * Access Fine location
+* Access Coarse Location
 * Activity Recognition
 * Receive Boot Completed  
 

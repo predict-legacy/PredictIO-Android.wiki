@@ -35,7 +35,7 @@ This starts predict.io if the API-Key is set, otherwise it returns an Error.
  * @throws Exception with message "Google Play Services Error" if Google Play services are not installed
  *                   with message "Permission is not granted by user." if required dangerous permission is not granted.
  */
- @RequiresPermission(allOf = {Manifest.permission.ACCESS_FINE_LOCATION})
+ @RequiresPermission(allOf = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION})
  void start(PIOActivationListener activationListener);
 ```
 ###### Sample code
