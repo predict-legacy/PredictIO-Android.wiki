@@ -13,23 +13,23 @@ allprojects {
 - Add this to your app build.gradle:
 ```gradle
 dependencies {
-    compile 'com.google.android.gms:play-services-location:9.2.1'
-    compile 'com.google.android.gms:play-services-base:9.2.1'
-    compile 'io.predict:predict-io:3.0.1'
+    compile 'com.google.android.gms:play-services-location:9.4.0'
+    compile 'com.google.android.gms:play-services-base:9.4.0'
+    compile 'io.predict:predict-io:3.1.0'
 }
 ```
->  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.2.1, otherwise there is a high possibility of getting errors.
+>  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.4.0, otherwise there is a high possibility of getting errors.
 
 - Add following tags in **AndroidManifest.xml**  
 
 **YOUR_API_KEY** provided with meta-data tag  
-```xml 
+```xml
 <meta-data
             android:name="io.predict.sdk.API_KEY"
             android:value="YOUR_API_KEY" />
 ```
 Google Play services version under Application tag in manifest i.e.
-```xml 
+```xml
 <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
