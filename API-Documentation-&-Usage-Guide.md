@@ -1,7 +1,7 @@
 ### Setting up the SDK
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#instantiate-predictio) - Instantiate predict.io and setup the callbacks.
-* [Start predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#start-predictio) - Start getting callbacks from predict.io. 
+* [Start predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#start-predictio) - Start getting callbacks from predict.io.
 * [Stop predict.io](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#stop-predictio) - Stop getting callbacks from predict.io.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
@@ -77,7 +77,7 @@ This method returns the status of predict.io, predictIOStatus (i.e. if it is act
 An alphanumeric string that uniquely identifies a device to predict.io.
 ```java
 /**
- * Use this method to get unique id(Identifier) assigned to each device by predict.io 
+ * Use this method to get unique id(Identifier) assigned to each device by predict.io
  *
  * @return UUID
  */
@@ -90,45 +90,15 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 
 ### SDK Methods
 #### Overview
-* [predict.io Precision](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision) – High precision mode, provides better results but uses more battery.
-* [predict.io Precision Status](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-precision-status) - Shows whether predict.io is active in high precision mode or low precision mode.
 * [predict.io Listener Callbacks](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-listener-callbacks)  - Set predict.io's callbacks
 * [predict.io Notify](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-notify)  - Notifies predict.io that app has initialized.
 * [predict.io Search](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-search)  - Enable/disable searching in perimeter for parking.
+* [predict.io Custom Parameters](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-custom-parameters)  -
+Set custom parameters in predict.io
+* [predict.io Webhook URL](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-webhook-url)  -
+Set webhook URL in predict.io to receive detected events
 
 #### Details
-##### predict.io Precision 
-High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
-It can be set any time, but will also reset predict.io state.
-```java
-/**
- * High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
- * It can be set any time, but will also reset predict.io state.
- *
- * @param PrecisionMode
- */
- void setPrecision(PrecisionMode precisionMode)
-```
-###### Sample code
-```java
- PredictIO.getInstance(context).setPrecision(PrecisionMode.HIGH);
-```
-
-##### predict.io Precision Status
-Use this method to verify if predict.io is active in high precision mode or low precision mode
-```java
-/**
- * Use this method to verify if predict.io is active in high precision mode or low precision mode
- *
- * @return predict.io active precision mode
- */
- PrecisionMode getPrecision()
-```
-###### Sample code
-```java
- PredictIO.getInstance(context).getPrecision();
-```
-
 ##### predict.io Listener Callbacks
 Instance of implemented PredictIOListener must be set to receive predict.io events
 ```java
@@ -163,7 +133,7 @@ Use this method to enable/disable searching in perimeter.
 ```java
 /**
  * Enable/disable searching for parking
- * 
+ *
  * @param enabled
  */
  void enableSearchingInPerimeter(boolean enabled)
@@ -186,8 +156,40 @@ Use this method to verify if predict.io searching in perimeter is enabled or not
 ```java
 boolean isSearchingEnabled = PredictIO.getInstance(context).isSearchingInPerimeterEnabled();
 ```
+##### predict.io Custom Parameters
+Use this method to set custom parameters (String key/value) in predict.io server calls
+```java
+/**
+ * Set custom parameters which can then be sent to a user defined webhook url
+ *
+ * @param key   string key
+ * @param value string value
+ */
+ void setCustomParameter(String key, String value)
+```
+###### Sample code
+```java
+ PredictIO.getInstance(context).setCustomParameter("device_token","APA91bEzXWz5oGeWNzsE2MNddaR9q");
+```
 
-#### Deprecated & Removed Methods
+ ##### predict.io Webhook URL
+ Use this method to set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+
+ ```java
+ /**
+  * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+  * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place beforehand.
+  *
+  * @param url to receive detected events
+  */
+  void setWebhookURL(String url)
+ ```
+ ###### Sample code
+ ```java
+  PredictIO.getInstance(context).setWebhookURL("http://events.your-awesome-app.com/");
+ ```
+
+#### Removed Methods
 The following deprecated methods have been removed.
 
 ##### Restart
@@ -210,10 +212,29 @@ The following deprecated methods have been removed.
  */
  boolean isEnabled()
 ```
+##### setPrecision
+```java
+/**
+ * High/Low precision mode, High precision mode gives much better results but uses little bit more battery.
+ * It can be set any time, but will also reset predict.io state.
+ *
+ * @param PrecisionMode
+ */
+ void setPrecision(PrecisionMode precisionMode)
+```
+##### getPrecision
+```java
+/**
+ * Use this method to verify if predict.io is active in high precision mode or low precision mode
+ *
+ * @return predict.io active precision mode
+ */
+ PrecisionMode getPrecision()
+```
 
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains UUID, departure location, departure time, arrival location, arrival time and transportation mode for this segment.
- 
+
 ```java
 public class PIOTripSegment {
 
@@ -261,8 +282,8 @@ public enum TransportationMode {
 ##### Departed
 This method is invoked when predict.io detects that the user has just departed
 ```java
-/** 
- * This method is invoked when predict.io detects that the user has just departed 
+/**
+ * This method is invoked when predict.io detects that the user has just departed
  * from their location and started a new trip
  *
  * @param tripSegment PIOTripSegment contains "departed" event information
@@ -275,12 +296,18 @@ void departed(PIOTripSegment tripSegment);
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
 ```java
-/** 
- * This method is invoked when predict.io is unable to validate the last departure event. 
- * This can be due to invalid data received from sensors or the trip amplitude. 
+/**
+ * This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude.
  * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 1km
+ *
+ * @param tripSegment: PIOTripSegment contains "departure canceled" event information
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     departureLocation: The Location from where the user departed
+ *                     departureTime: Start time of trip
+ *                     transportationMode: Mode of transportation
  */
- void departureCanceled();
+ void departureCanceled(PIOTripSegment tripSegment);
 ```
 ##### Transportation mode
 This method is invoked when predict.io detects a transportation mode.
@@ -300,8 +327,8 @@ Transport mode detection requires internet/data-connection.
 ##### Arrival suspected
 This method is invoked when predict.io suspects that the user has just arrived
 ```java
-/** 
- * This method is invoked when predict.io suspects that the user has just arrived 
+/**
+ * This method is invoked when predict.io suspects that the user has just arrived
  * at their location and ended a trip
  * Most of the time it is followed by a confirmed arrivedAtLocation event
  * If you only need confirmed arrival events, use arrivedAtLocation method (below) instead
@@ -319,7 +346,7 @@ This method is invoked when predict.io suspects that the user has just arrived
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```java
-/** 
+/**
  * This method is invoked when predict.io detects that the user has just arrived at destination
  *
  * @param tripSegment: PIOTripSegment contains "arrived" event information
@@ -335,8 +362,8 @@ This method is invoked when predict.io detects that the user has just arrived at
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```java
-/** 
- * This method is invoked when predict.io detects that the user is searching for a 
+/**
+ * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
  *
  * @param location: Location where predict.io identifies that user is searching for a parking space
@@ -346,7 +373,7 @@ This method is invoked when predict.io detects that the user is searching for a 
 ##### Did update location
 This method is invoked when new location information is received from location services
 ```java
-/** 
+/**
  * This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager, as it is not recommended to use multiple location managers in a single app
  *
@@ -356,7 +383,7 @@ This method is invoked when new location information is received from location s
 ```
 
 ## Local Broadcast
-These local broadcast actions/events triggered by predict.io. 
+These local broadcast actions/events triggered by predict.io.
 
 ```java
 public class PredictIO {
