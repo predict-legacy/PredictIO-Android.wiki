@@ -184,7 +184,8 @@ Use this method to set a webhook url where all the detected events can then be f
   */
   void setWebhookURL(String url)
  ```
- ###### Sample code
+
+###### Sample code  
  ```java
   PredictIO.getInstance(context).setWebhookURL("http://events.your-awesome-app.com/");
  ```
