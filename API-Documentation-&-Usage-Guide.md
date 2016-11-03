@@ -172,8 +172,8 @@ Use this method to set custom parameters (String key/value) in predict.io server
  PredictIO.getInstance(context).setCustomParameter("device_token","APA91bEzXWz5oGeWNzsE2MNddaR9q");
 ```
 
- ##### predict.io Webhook URL
- Use this method to set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+##### predict.io Webhook URL  
+Use this method to set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
  ```java
  /**
