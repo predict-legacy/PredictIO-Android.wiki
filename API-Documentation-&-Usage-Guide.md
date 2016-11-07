@@ -278,6 +278,7 @@ public enum TransportationMode {
 * [Arrived](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#arrived) -  Invoked when the user has just arrived at the destination.
 * [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
+* [Stationary](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#stationary) - Invoked after arrived when predict.io detects that the user is stationary or not.
 
 ####Details
 ##### Departed
@@ -381,6 +382,16 @@ This method is invoked when new location information is received from location s
  * @param location: New location
  */
  void didUpdateLocation(Location location);
+```
+##### Stationary
+This method is invoked after arrived when predict.io detects that the user is stationary or not.
+```java
+/**
+ * This method is invoked after arrived when predict.io detects that the user is stationary or not.
+ *
+ * @param stationary: User is stationary or not
+ */
+ void stationary(boolean stationary);
 ```
 
 ## Local Broadcast
