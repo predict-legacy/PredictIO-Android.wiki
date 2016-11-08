@@ -279,6 +279,7 @@ public enum TransportationMode {
 * [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
 * [Stationary](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#stationary) - Invoked after arrived when predict.io detects that the user is stationary or not.
+* [Detect Large Distance Travel](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#detect-large-distance-travel) - Invoked when predict.io detects that the user has travelled a large distance.
 
 ####Details
 ##### Departed
@@ -292,6 +293,7 @@ This method is invoked when predict.io detects that the user has just departed
  *                    UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                    departureLocation: The Location from where the user departed
  *                    departureTime: Start time of the trip
+ *                    departureZone: Predicted zone of departed location
  */
 void departed(PIOTripSegment tripSegment);
 ```
@@ -358,6 +360,8 @@ This method is invoked when predict.io detects that the user has just arrived at
  *                     arrivalLocation: The Location where the user arrived and ended the trip
  *                     arrivalTime: Stop time of trip
  *                     transportationMode: Mode of transportation
+ *                     departureZone: Predicted zone of departed location
+ *                     arrivalZone: Predicted zone of arrived location
  */
  void arrived(PIOTripSegment tripSegment);
 ```
@@ -376,7 +380,7 @@ This method is invoked when predict.io detects that the user is searching for a 
 This method is invoked when new location information is received from location services
 ```java
 /**
- * This is invoked when new location information is received from location services
+ * This method is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager, as it is not recommended to use multiple location managers in a single app
  *
  * @param location: New location
@@ -392,6 +396,18 @@ This method is invoked after arrived when predict.io detects that the user is st
  * @param stationary: User is stationary or not
  */
  void stationary(boolean stationary);
+```
+##### Detect Large Distance Travel
+This method is invoked when predict.io detects that the user has travelled a large distance of over 100 Kms
+and has just reached to destination, typical example is air travel.
+```java
+/**
+ * This method is invoked when predict.io detects that the user has travelled a large distance
+ * of over 100 Kms and has just reached to destination, typical example is an air travel
+ *
+ * @param location: Location where the user has arrived after a long travel
+ */
+ void detectLargeDistanceTravel(Location location);
 ```
 
 ## Local Broadcast
