@@ -97,6 +97,7 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 Set custom parameters in predict.io
 * [predict.io Webhook URL](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-webhook-url)  -
 Set webhook URL in predict.io to receive detected events
+* [predict.io Home & Work Zones](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-home-&-work-zones)  - Get home and work zones detected by predict.io
 
 #### Details
 ##### predict.io Listener Callbacks
@@ -175,25 +176,67 @@ Use this method to set custom parameters (String key/value) in predict.io server
 ##### predict.io Webhook URL  
 Use this method to set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
- ```java
- /**
-  * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
-  * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place beforehand.
-  *
-  * @param url to receive detected events
-  */
-  void setWebhookURL(String url)
- ```
-
+```java
+/**
+ * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+ * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place beforehand.
+ *
+ * @param url to receive detected events
+ */
+ void setWebhookURL(String url)
+```
 ###### Sample code  
- ```java
-  PredictIO.getInstance(context).setWebhookURL("http://events.your-awesome-app.com/");
+```java
+ PredictIO.getInstance(context).setWebhookURL("http://events.your-awesome-app.com/");
  ```
+##### predict.io Home & Work Zones  
+Following are the home and work zone methods.
+
+##### getHomeZone  
+Use this method to get home zone detected by predict.io  
+```java
+/**
+ * This method returns home zone detected by predict.io
+ *
+ * @return PIOZone: home zone detected by predict.io or null if not detected yet
+ */
+ PIOZone getHomeZone()
+ ```
+###### Sample code    
+```java
+ PredictIO.getInstance(context).getHomeZone();
+```
+##### getWorkZone  
+Use this method to get work zone detected by predict.io  
+```java
+/**
+ * This method returns work zone detected by predict.io
+ *
+ * @return PIOZone: work zone detected by predict.io or null if not detected yet
+ */
+ PIOZone getWorkZone()
+ ```
+###### Sample code    
+```java
+ PredictIO.getInstance(context).getWorkZone();
+```
+##### clearZoneHistory  
+Use this method to clear work and home zones data  
+```java
+/**
+ * Clear historic zone data which is used to predict different zones like home or work zones
+ */
+ void clearZoneHistory()
+ ```
+###### Sample code    
+```java
+ PredictIO.getInstance(context).clearZoneHistory();
+```
 
 #### Removed Methods
 The following deprecated methods have been removed.
 
-##### Restart
+##### restart
 ```java
 /**
  * This method restarts tracker after a reboot of device
@@ -273,7 +316,7 @@ public enum TransportationMode {
 }
 ```
 ### Home & Work Zones
-predict.io predicts user home and work zones after some days/trips of tracker activation. You can get the predicted home and work zone by using their getter methods which exist in PredictIO class. Those methods are
+predict.io predicts user home and work zones after some days/trips of tracker activation.
 
 ```java
 public class PIOZone {
