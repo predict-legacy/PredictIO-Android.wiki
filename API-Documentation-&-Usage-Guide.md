@@ -470,12 +470,12 @@ This method is invoked after arrived when predict.io detects that the user is st
  void stationary(boolean stationary);
 ```
 ##### Detect Large Distance Travel
-This method is invoked when predict.io detects that the user has travelled a large distance of over 100 Kms
+This method is invoked when predict.io detects that the user has travelled a large distance of over 50 Km
 and has just reached to destination, typical example is air travel.
 ```java
 /**
  * This method is invoked when predict.io detects that the user has travelled a large distance
- * of over 100 Kms and has just reached to destination, typical example is an air travel
+ * of over 50 Km and has just reached to destination, typical example is an air travel
  *
  * @param location: Location where the user has arrived after a long travel
  */
