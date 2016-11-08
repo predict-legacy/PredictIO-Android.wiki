@@ -277,6 +277,7 @@ predict.io predicts user home and work zones after some days/trips of tracker ac
 
 ```java
 public class PIOZone {
+
     public enum PIOZoneType {
         HOME,
         WORK,
@@ -450,6 +451,8 @@ public class PredictIO {
     public static final String ARRIVED_EVENT = "ARRIVED_EVENT";
     public static final String SEARCHING_PARKING_EVENT = "SEARCHING_PARKING_EVENT";
     public static final String TRANSPORTATION_MODE_EVENT = "TRANSPORTATION_MODE_EVENT";
+    public static final String STATIONARY_EVENT = "STATIONARY_EVENT";
+    public static final String LARGE_TRAVEL_DISTANCE_EVENT = "LARGE_TRAVEL_DISTANCE_EVENT";
  ...
 }
 ```
@@ -462,10 +465,16 @@ The param of particular PredictIOListener methods are sent by intent as a Parcel
 String intentAction = intent.getAction();
 PIOTripSegment pioTripSegment = intent.getParcelableExtra("PIOTripSegment");
 ```
-###### For events with Location (searchingInPerimeter, didUpdateLocation)
+###### For events with Location (searchingInPerimeter,  didUpdateLocation, detectLargeDistanceTravel)
 ```java
 String intentAction = intent.getAction();
 Location location = intent.getParcelableExtra("Location");
 ```
+###### For event with Boolean (stationary)
+```java
+String intentAction = intent.getAction();
+Boolean boolean = intent.getParcelableExtra("Boolean");
+```
+
 ## Event callbacks flow diagram
 ![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
