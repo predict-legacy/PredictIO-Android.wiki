@@ -238,7 +238,6 @@ PIOTripSegment represents a trip segment that contains UUID, departure location,
 
 ```java
 public class PIOTripSegment {
-
     // UUID
     public final String UUID;
     // Location from where the user departed
@@ -251,6 +250,10 @@ public class PIOTripSegment {
     public final Date arrivalTime;
     // Mode of transport
     public final TransportationMode transportationMode;
+    // Departure zone
+    public final PIOZone departureZone;
+    // Arrival zone
+    public final PIOZone arrivalZone;
 }
 ```
 
@@ -269,6 +272,31 @@ public enum TransportationMode {
     BICYCLE(3);
 }
 ```
+### Home & Work Zones
+predict.io predicts user home and work zones after some days/trips of tracker activation. You can get the predicted home and work zone by using their getter methods which exist in PredictIO class. Those methods are
+
+```java
+public class PIOZone {
+    public enum PIOZoneType {
+        HOME,
+        WORK,
+        OTHER
+    }
+    public final PIOZoneType zoneType;
+    public final LatLng center;
+    public final long radius;
+    ...
+}
+```
+PIOZone is a data object which contains information about particular
+zone.
+* ** Center: ** The center point (latitude, longitude) of zone.
+* ** Radius: ** The radius of a  zone which at the moment is always 150m.
+* ** ZoneType: ** Zone type could be HOME, WORK or OTHER.
+
+#### Information in PIOTripSegment:
+Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
+
 ### SDK Callbacks
 #### Overview
 * [Departed](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#departed) - Invoked when the user has just departed.
