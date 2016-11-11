@@ -351,9 +351,9 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
 * [Stationary](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#stationary) - Invoked after arrived when predict.io detects that the user is stationary or not.
-* [Detect Large Distance Travel](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#detect-large-distance-travel) - Invoked when predict.io detects that the user has travelled a large distance.
+* [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#airplane-travel-detection) - Invoked  when predict.io detects that the user has traveled by air plane.
 
-####Details
+#### Details
 ##### Departed
 This method is invoked when predict.io detects that the user has just departed
 ```java
@@ -469,17 +469,22 @@ This method is invoked after arrived when predict.io detects that the user is st
  */
  void stationary(boolean stationary);
 ```
-##### Detect Large Distance Travel
-This method is invoked when predict.io detects that the user has travelled a large distance of over 50 Km
-and has just reached to destination, typical example is air travel.
+##### Airplane travel detection
+This method is invoked when predict.io detects that the user has traveled by air plane and just arrived at destination, this event is independent of usual vehicle trip detection and will not have predecessor departed event
 ```java
 /**
- * This method is invoked when predict.io detects that the user has travelled a large distance
- * of over 50 Km and has just reached to destination, typical example is an air travel
+ * This method is invoked when predict.io detects that the user has traveled by air plane and
+ * just arrived at destination, this event is independent of usual vehicle trip detection and
+ * will not have predecessor departed event
  *
- * @param location: Location where the user has arrived after a long travel
+ * @param tripSegment: PIOTripSegment contains details about traveled by air plane event
+ *                     UUID: Unique ID for a trip segment
+ *                     departureLocation: The Location from where the user started journey
+ *                     arrivalLocation: The Location where the user arrived and ended the journey
+ *                     departureTime: Start time of journey
+ *                     arrivalTime: Stop time of journey
  */
- void detectLargeDistanceTravel(Location location);
+void traveledByAirplane(PIOTripSegment tripSegment);
 ```
 
 ## Local Broadcast
@@ -488,14 +493,14 @@ These local broadcast actions/events triggered by predict.io.
 ```java
 public class PredictIO {
 
-    public static final String DEPARTED_EVENT = "DEPARTED_EVENT";
-    public static final String DEPARTURE_CANCELED_EVENT = "DEPARTURE_CANCELED_EVENT";
-    public static final String ARRIVAL_SUSPECTED_EVENT = "ARRIVAL_SUSPECTED_EVENT";
-    public static final String ARRIVED_EVENT = "ARRIVED_EVENT";
-    public static final String SEARCHING_PARKING_EVENT = "SEARCHING_PARKING_EVENT";
-    public static final String TRANSPORTATION_MODE_EVENT = "TRANSPORTATION_MODE_EVENT";
-    public static final String STATIONARY_EVENT = "STATIONARY_EVENT";
-    public static final String LARGE_TRAVEL_DISTANCE_EVENT = "LARGE_TRAVEL_DISTANCE_EVENT";
+  public static final String DEPARTED_EVENT = "DEPARTED_EVENT";
+  public static final String DEPARTURE_CANCELED_EVENT = "DEPARTURE_CANCELED_EVENT";
+  public static final String ARRIVAL_SUSPECTED_EVENT = "ARRIVAL_SUSPECTED_EVENT";
+  public static final String ARRIVED_EVENT = "ARRIVED_EVENT";
+  public static final String SEARCHING_PARKING_EVENT = "SEARCHING_PARKING_EVENT";
+  public static final String TRANSPORTATION_MODE_EVENT = "TRANSPORTATION_MODE_EVENT";
+  public static final String STATIONARY_EVENT = "STATIONARY_EVENT";
+  public static final String TRAVELED_BY_AIRPLANE_EVENT = "TRAVELED_BY_AIRPLANE_EVENT";
  ...
 }
 ```
@@ -503,12 +508,12 @@ public class PredictIO {
 ##### Sample codes
 The param of particular PredictIOListener methods are sent by intent as a Parcelable (PIOTripSegment/Location) object and can be fetched from the intent.
 
-###### For events with PIOTripSegment (departed, arrivalSuspected, arrived, transportationMode)
+###### For events with PIOTripSegment (departed, arrivalSuspected, arrived, transportationMode, detectLargeDistanceTravel)
 ```java
 String intentAction = intent.getAction();
 PIOTripSegment pioTripSegment = intent.getParcelableExtra("PIOTripSegment");
 ```
-###### For events with Location (searchingInPerimeter,  didUpdateLocation, detectLargeDistanceTravel)
+###### For events with Location (searchingInPerimeter,  didUpdateLocation)
 ```java
 String intentAction = intent.getAction();
 Location location = intent.getParcelableExtra("Location");
