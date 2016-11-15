@@ -13,7 +13,7 @@ to
 ```java
 void detectedTransportationMode(PIOTripSegment tripSegment)
 ```
-###### Broadcast:
+###### Local Broadcast:
 Rename action from `TRANSPORTATION_MODE_EVENT` to `DETECTED_TRANSPORTATION_MODE_EVENT`
 ##### Suspected Arrival
 Rename
@@ -24,7 +24,7 @@ to
 ```java
 void suspectedArrival(PIOTripSegment tripSegment)
 ```
-###### Broadcast:
+###### Local Broadcast:
 Rename action from `ARRIVAL_SUSPECTED_EVENT` to `SUSPECTED_ARRIVAL_EVENT`
 ##### Canceled Departure
 Rename
@@ -35,7 +35,7 @@ to
 ```java
 void canceledDeparture(PIOTripSegment tripSegment)
 ```
-###### Broadcast:
+###### Local Broadcast:
 Rename action from `DEPARTURE_CANCELED_EVENT` to `CANCELED_DEPARTURE_EVENT`
 ### Upgrading from v3.0.1 to v3.1.0
 Below you will find the changed function and how to update them.
