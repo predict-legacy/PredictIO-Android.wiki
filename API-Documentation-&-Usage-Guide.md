@@ -334,9 +334,9 @@ public class PIOZone {
 }
 ```
 PIOZone is a data object that contains information about particular zone.
-* **Center:** The center point (latitude, longitude) of zone.
-* **Radius:** The radius of a  zone which at the moment is always 150m.
-* **ZoneType:** Zone type could be HOME, WORK or OTHER.
+* **`Center:`** The center point (latitude, longitude) of zone.
+* **`Radius:`** The radius of a  zone which at the moment is always 150m.
+* **`ZoneType:`** Zone type could be HOME, WORK or OTHER.
 
 #### Information in PIOTripSegment:
 Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
