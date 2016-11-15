@@ -193,12 +193,12 @@ Use this method to set a webhook url where all the detected events can then be f
 Following are the home and work zone methods.
 
 ##### getHomeZone  
-Use this method to get home zone detected by predict.io  
+Use this method to detect a user’s home zone with predict.io.
 ```java
 /**
  * This method returns home zone detected by predict.io
  *
- * @return PIOZone, home zone of the user detected by predict.io (or null if not detected yet)
+ * @return PIOZone, user’s home zone detected by predict.io (or null if not detected yet)
  */
  PIOZone getHomeZone()
  ```
@@ -212,7 +212,7 @@ Use this method to get work zone detected by predict.io
 /**
  * This method returns work zone detected by predict.io
  *
- * @return PIOZone, work zone of the user detected by predict.io (or null if not detected yet
+ * @return PIOZone, user’s work zone detected by predict.io (or null if not detected yet
  */
  PIOZone getWorkZone()
  ```
@@ -224,7 +224,7 @@ Use this method to get work zone detected by predict.io
 Use this method to clear work and home zones data  
 ```java
 /**
- * Clear historic zone data which is used to predict different zones like home or work zones
+ * Clear historic zone data used to predict different zones like home or work zones
  */
  void clearZoneHistory()
  ```
@@ -318,7 +318,7 @@ public enum TransportationMode {
 }
 ```
 ### Home & Work Zones
-predict.io predicts user home and work zones after some days/trips of tracker activation.
+predict.io predicts user's home and work zones after some days/trips of tracker activation.
 
 ```java
 public class PIOZone {
@@ -333,10 +333,10 @@ public class PIOZone {
     ...
 }
 ```
-PIOZone is a data object which contains information about particular zone.
-* ** Center: ** The center point (latitude, longitude) of zone.
-* ** Radius: ** The radius of a  zone which at the moment is always 150m.
-* ** ZoneType: ** Zone type could be HOME, WORK or OTHER.
+PIOZone is a data object that contains information about particular zone.
+* **Center:** The center point (latitude, longitude) of zone.
+* **Radius:** The radius of a  zone which at the moment is always 150m.
+* **ZoneType:** Zone type could be HOME, WORK or OTHER.
 
 #### Information in PIOTripSegment:
 Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
@@ -351,7 +351,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
 * [BeingStationaryAfterArrival](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#being-stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not
-* [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#traveled-by-airplane) - Invoked  when predict.io detects that the user has traveled by air plane.
+* [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has traveled by airplane.
 
 #### Event callbacks flow diagram
 ![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
@@ -492,16 +492,16 @@ is stationary or not
 void beingStationaryAfterArrival(PIOTripSegment tripSegment);
 ```
 ##### Traveled By Airplane
-This method is invoked when predict.io detects that the user has traveled by air plane and
+This method is invoked when predict.io detects that the user has traveled by airplane and
 just arrived at destination, this event is independent of usual vehicle trip detection and
 will not have predecessor departed event
 ```java
 /**
- * This method is invoked when predict.io detects that the user has traveled by air plane and
+ * This method is invoked when predict.io detects that the user has traveled by airplane and
  * just arrived at destination, this event is independent of usual vehicle trip detection and
  * will not have predecessor departed event
  *
- * @param tripSegment: PIOTripSegment contains details about traveled by air plane event. The
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event. The
  *                     following properties are populated currently
  *                     UUID: Unique ID for a trip segment
  *                     departureLocation: The Location from where the user started journey
