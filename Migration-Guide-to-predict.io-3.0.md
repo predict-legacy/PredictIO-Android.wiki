@@ -13,11 +13,11 @@ This guide is provided in order to ease the transition for existing applications
 - [AndroidManifest Tags](https://github.com/predict-io/PredictIO-Android/wiki/Migration-Guide-to-predict.io-3.0#androidmanifest-tags)
 
 ## Instantiate the SDK
-To initiate the SDK and setting up the listener you used this so far: 
+To initiate the SDK and setting up the listener you used this so far:
 ```java
 Parktag parktag = Parktag.getInstance(getApplicationContext());
 parktag.setAppOnCreate(this);
-parktag.setListener(parktagInterfaceInstance);	
+parktag.setListener(parktagInterfaceInstance);
 ```
 You have to update it to:
 ```java
@@ -58,8 +58,8 @@ You have to update it to:
 PredictIOListener
 ```
 
-## Listener Methods 
-We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function. For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment). 
+## Listener Methods
+We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function. For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#piotripsegment).
 
 Below you find the list of changed functions and how to update them.
 
@@ -80,7 +80,7 @@ void vacatedParkingCanceled()
 ```
 You have to update it to:
 ```java
-void departureCanceled()
+void canceledDeparture(PIOTripSegment tripSegment)
 ```
 
 ### Vehicle Parked Suspected
@@ -90,7 +90,7 @@ void vehicleParkedSuspected(Location parkedLocation, long startTime, long endTim
 ```
 You have update it to:
 ```java
-void arrivalSuspected(PIOTripSegment tripSegment);
+void suspectedArrival(PIOTripSegment tripSegment)
 ```
 
 ### Vehicle Parked
@@ -123,9 +123,19 @@ You have to update it to:
 void didUpdateLocation(Location location)
 ```
 ### Transportation Mode
-To use the transportation mode, you have to add this:
+You have to add this:
 ```java
-void transportationMode(TransportationMode transportationMode);
+void detectedTransportationMode(PIOTripSegment tripSegment)
+```
+### Being Stationary After Arrival
+You have to add this:
+```java
+void beingStationaryAfterArrival(PIOTripSegment tripSegment)
+```
+### Traveled By Airplane
+You have to add this:
+```java
+void traveledByAirplane(PIOTripSegment tripSegment)
 ```
 ### Activation Failed
 You have to remove this:
@@ -133,7 +143,7 @@ You have to remove this:
 void activationFailed(int errorCode);
 ```
 
-## AndroidManifest Tags 
+## AndroidManifest Tags
 Update the following tags
 
 ### Meta Data

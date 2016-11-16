@@ -97,6 +97,7 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 Set custom parameters in predict.io
 * [predict.io Webhook URL](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-webhook-url)  -
 Set webhook URL in predict.io to receive detected events
+* [predict.io Home & Work Zones](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#predictio-home-&-work-zones)  - Get home and work zones detected by predict.io
 
 #### Details
 ##### predict.io Listener Callbacks
@@ -175,25 +176,67 @@ Use this method to set custom parameters (String key/value) in predict.io server
 ##### predict.io Webhook URL  
 Use this method to set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
- ```java
- /**
-  * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
-  * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place beforehand.
-  *
-  * @param url to receive detected events
-  */
-  void setWebhookURL(String url)
- ```
-
+```java
+/**
+ * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+ * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place beforehand.
+ *
+ * @param url to receive detected events
+ */
+ void setWebhookURL(String url)
+```
 ###### Sample code  
- ```java
-  PredictIO.getInstance(context).setWebhookURL("http://events.your-awesome-app.com/");
+```java
+ PredictIO.getInstance(context).setWebhookURL("http://events.your-awesome-app.com/");
  ```
+##### predict.io Home & Work Zones  
+Following are the home and work zone methods.
+
+##### getHomeZone  
+Use this method to detect a user’s home zone with predict.io.
+```java
+/**
+ * This method returns home zone detected by predict.io
+ *
+ * @return PIOZone, user’s home zone detected by predict.io (or null if not detected yet)
+ */
+ PIOZone getHomeZone()
+ ```
+###### Sample code    
+```java
+ PredictIO.getInstance(context).getHomeZone();
+```
+##### getWorkZone  
+Use this method to get work zone detected by predict.io  
+```java
+/**
+ * This method returns work zone detected by predict.io
+ *
+ * @return PIOZone, user’s work zone detected by predict.io (or null if not detected yet
+ */
+ PIOZone getWorkZone()
+ ```
+###### Sample code    
+```java
+ PredictIO.getInstance(context).getWorkZone();
+```
+##### clearZoneHistory  
+Use this method to clear work and home zones data  
+```java
+/**
+ * Clear historic zone data used to predict different zones like home or work zones
+ */
+ void clearZoneHistory()
+ ```
+###### Sample code    
+```java
+ PredictIO.getInstance(context).clearZoneHistory();
+```
 
 #### Removed Methods
 The following deprecated methods have been removed.
 
-##### Restart
+##### restart
 ```java
 /**
  * This method restarts tracker after a reboot of device
@@ -238,7 +281,6 @@ PIOTripSegment represents a trip segment that contains UUID, departure location,
 
 ```java
 public class PIOTripSegment {
-
     // UUID
     public final String UUID;
     // Location from where the user departed
@@ -251,6 +293,12 @@ public class PIOTripSegment {
     public final Date arrivalTime;
     // Mode of transport
     public final TransportationMode transportationMode;
+    // Departure zone
+    public final PIOZone departureZone;
+    // Arrival zone
+    public final PIOZone arrivalZone;
+    // Stationary after arrival at destination
+    public final Boolean stationaryAfterArrival;
 }
 ```
 
@@ -269,80 +317,115 @@ public enum TransportationMode {
     BICYCLE(3);
 }
 ```
+### Home & Work Zones
+predict.io predicts user's home and work zones after some days/trips of tracker activation.
+
+```java
+public class PIOZone {
+    public enum PIOZoneType {
+        HOME,
+        WORK,
+        OTHER
+    }
+    public final PIOZoneType zoneType;
+    public final LatLng center;
+    public final long radius;
+    ...
+}
+```
+PIOZone is a data object that contains information about particular zone.
+* **`Center:`** The center point (latitude, longitude) of zone.
+* **`Radius:`** The radius of a  zone which at the moment is always 150m.
+* **`ZoneType:`** Zone type could be HOME, WORK or OTHER.
+
+#### Information in PIOTripSegment:
+Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
+
 ### SDK Callbacks
 #### Overview
 * [Departed](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#departed) - Invoked when the user has just departed.
-* [DepartureCanceled](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [TransportationMode](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#transportation-mode) -  Invoked when predict.io detects transportation mode
-* [ArrivalSuspected](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [CanceledDeparture](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#canceled-departure) - Invoked when the last departure event is unable to validate.
+* [DetectedTransportationMode](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#detected-transportation-mode) -  Invoked when predict.io detects transportation mode
+* [SuspectedArrival](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#suspected-arrival) - Invoked when predict.io suspects that the user has just arrived.
 * [Arrived](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#arrived) -  Invoked when the user has just arrived at the destination.
 * [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
+* [BeingStationaryAfterArrival](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#being-stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not
+* [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has traveled by airplane.
 
-####Details
+#### Event callbacks flow diagram
+![](Images/PredictIOEventsFlow.png)
+
+#### Details
 ##### Departed
 This method is invoked when predict.io detects that the user has just departed
 ```java
 /**
- * This method is invoked when predict.io detects that the user has just departed
- * from their location and started a new trip
+ * This method is invoked when predict.io detects that the user has just departed from his location
+ * and have started a new trip
  *
- * @param tripSegment PIOTripSegment contains "departed" event information
+ * @param tripSegment PIOTripSegment contains details about departed event. The following properties
+ *                    are populated currently
  *                    UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                    departureLocation: The Location from where the user departed
- *                    departureTime: Start time of the trip
+ *                    departureTime: Time of departure
+ *                    departureZone: Departure zone
  */
 void departed(PIOTripSegment tripSegment);
 ```
-##### Departure canceled
+##### Canceled Departure
 This method is invoked when predict.io is unable to validate the last departure event.
 ```java
 /**
- * This method is invoked when predict.io is unable to validate the last departure event.
- * This can be due to invalid data received from sensors or the trip amplitude.
- * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 1km
+ * This method is invoked when predict.io is unable to validate the last departure event. This
+ * can be due to invalid data received from sensors or the trip amplitude. i.e. If the trip takes
+ * less than 5 minutes or the distance travelled is less than 1km
  *
- * @param tripSegment: PIOTripSegment contains "departure canceled" event information
- *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ * @param tripSegment: PIOTripSegment have departure canceled event information. The following properties
+ *                     are populated currently
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and departure canceled events
  *                     departureLocation: The Location from where the user departed
- *                     departureTime: Start time of trip
+ *                     departureTime: Time of departure
  *                     transportationMode: Mode of transportation
  */
- void departureCanceled(PIOTripSegment tripSegment);
+void canceledDeparture(PIOTripSegment tripSegment);
 ```
-##### Transportation mode
+##### Detected Transportation mode
 This method is invoked when predict.io detects a transportation mode.
 Transport mode detection requires internet/data-connection.
 ```java
 /**
- * This method is invoked when predict.io detects a transportation mode
+ * This method is invoked when predict.io detects transportation mode
  *
- * @param tripSegment: PIOTripSegment contains "transportation mode" event information
+ * @param tripSegment: PIOTripSegment contains details about users transportation mode. The
+ *                     following properties are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
- *                     departureTime: Start time of trip
+ *                     departureTime: Time of departure
  *                     transportationMode: Mode of transportation
+ *                     departureZone: Departure zone
  */
- void transportationMode(PIOTripSegment tripSegment);
+void detectedTransportationMode(PIOTripSegment tripSegment);
 ```
-##### Arrival suspected
+##### Suspected Arrival
 This method is invoked when predict.io suspects that the user has just arrived
 ```java
 /**
- * This method is invoked when predict.io suspects that the user has just arrived
- * at their location and ended a trip
- * Most of the time it is followed by a confirmed arrivedAtLocation event
- * If you only need confirmed arrival events, use arrivedAtLocation method (below) instead
+ * This method is invoked when predict.io suspects that the user has just arrived at his location
+ * and have ended a trip. Most of the time it is followed by a confirmed arrived event. If you
+ * need only confirmed arrival events, use {@link #arrived(PIOTripSegment tripSegment)} method instead
  *
- * @param tripSegment: PIOTripSegment have arrived event information
+ * @param tripSegment: PIOTripSegment contains details about arrival suspected event. The following
+ *                     properties are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
- *                     departureTime: Start time of trip
  *                     arrivalLocation: The Location where the user arrived and ended the trip
- *                     arrivalTime: Stop time of trip
+ *                     departureTime: Time of departure
+ *                     arrivalTime: Time of arrival
  *                     transportationMode: Mode of transportation
+ *                     departureZone: Departure zone
+ *                     arrivalZone: Arrival Zone
  */
- void arrivalSuspected(PIOTripSegment tripSegment);
 ```
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
@@ -350,13 +433,16 @@ This method is invoked when predict.io detects that the user has just arrived at
 /**
  * This method is invoked when predict.io detects that the user has just arrived at destination
  *
- * @param tripSegment: PIOTripSegment contains "arrived" event information
+ * @param tripSegment: PIOTripSegment contains details about arrived event. The following properties
+ *                     are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *                     departureLocation: The Location from where the user departed
- *                     departureTime: Start time of trip
  *                     arrivalLocation: The Location where the user arrived and ended the trip
- *                     arrivalTime: Stop time of trip
+ *                     departureTime: Time of departure
+ *                     arrivalTime: Time of arrival
  *                     transportationMode: Mode of transportation
+ *                     departureZone: Departure zone
+ *                     arrivalZone: Arrival Zone
  */
  void arrived(PIOTripSegment tripSegment);
 ```
@@ -365,9 +451,9 @@ This method is invoked when predict.io detects that the user is searching for a 
 ```java
 /**
  * This method is invoked when predict.io detects that the user is searching for a
- * parking space around a specific location
+ * parking space at a specific location
  *
- * @param location: Location where predict.io identifies that user is searching for a parking space
+ * @param location: The Location where predict.io identifies that user is searching for a parking space
  */
  void searchingInPerimeter(Location location);
 ```
@@ -376,11 +462,54 @@ This method is invoked when new location information is received from location s
 ```java
 /**
  * This is invoked when new location information is received from location services
- * Implemented this method if you need raw GPS data, instead of creating a new location manager, as it is not recommended to use multiple location managers in a single app
+ * Implemented this method if you need raw GPS data, instead of creating new location manager
+ * Since, it is not recommended to use multiple location managers in a single app
  *
  * @param location: New location
  */
  void didUpdateLocation(Location location);
+```
+##### Being Stationary After Arrival
+This method is invoked after few minutes of arriving at the destination and detects if the user
+is stationary or not
+```java
+/**
+ *  This method is invoked after few minutes of arriving at the destination and detects if the user
+ *  is stationary or not
+ *
+ * @param tripSegment: PIOTripSegment contains details about arrived event. The following properties
+ *                     are populated currently
+ *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     departureLocation: The Location from where the user departed
+ *                     arrivalLocation: The Location where the user arrived and ended the trip
+ *                     departureTime: Time of departure
+ *                     arrivalTime: Time of arrival
+ *                     transportationMode: Mode of transportation
+ *                     departureZone: Departure zone
+ *                     arrivalZone: Arrival Zone
+ *                     stationaryAfterArrival: User activity status as stationary or not
+ */
+void beingStationaryAfterArrival(PIOTripSegment tripSegment);
+```
+##### Traveled By Airplane
+This method is invoked when predict.io detects that the user has traveled by airplane and
+just arrived at destination, this event is independent of usual vehicle trip detection and
+will not have predecessor departed event
+```java
+/**
+ * This method is invoked when predict.io detects that the user has traveled by airplane and
+ * just arrived at destination, this event is independent of usual vehicle trip detection and
+ * will not have predecessor departed event
+ *
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event. The
+ *                     following properties are populated currently
+ *                     UUID: Unique ID for a trip segment
+ *                     departureLocation: The Location from where the user started journey
+ *                     arrivalLocation: The Location where the user arrived and ended the journey
+ *                     departureTime: Time of departure
+ *                     arrivalTime: Time of arrival
+ */
+void traveledByAirplane(PIOTripSegment tripSegment);
 ```
 
 ## Local Broadcast
@@ -388,13 +517,14 @@ These local broadcast actions/events triggered by predict.io.
 
 ```java
 public class PredictIO {
-
-    public static final String DEPARTED_EVENT = "DEPARTED_EVENT";
-    public static final String DEPARTURE_CANCELED_EVENT = "DEPARTURE_CANCELED_EVENT";
-    public static final String ARRIVAL_SUSPECTED_EVENT = "ARRIVAL_SUSPECTED_EVENT";
-    public static final String ARRIVED_EVENT = "ARRIVED_EVENT";
-    public static final String SEARCHING_PARKING_EVENT = "SEARCHING_PARKING_EVENT";
-    public static final String TRANSPORTATION_MODE_EVENT = "TRANSPORTATION_MODE_EVENT";
+  public static final String DEPARTED_EVENT = "DEPARTED_EVENT";
+  public static final String CANCELED_DEPARTURE_EVENT = "CANCELED_DEPARTURE_EVENT";
+  public static final String SUSPECTED_ARRIVAL_EVENT = "SUSPECTED_ARRIVAL_EVENT";
+  public static final String ARRIVED_EVENT = "ARRIVED_EVENT";
+  public static final String SEARCHING_PARKING_EVENT = "SEARCHING_PARKING_EVENT";
+  public static final String DETECTED_TRANSPORTATION_MODE_EVENT = "DETECTED_TRANSPORTATION_MODE_EVENT";
+  public static final String BEING_STATIONARY_AFTER_ARRIVAL_EVENT = "BEING_STATIONARY_AFTER_ARRIVAL_EVENT";
+  public static final String TRAVELED_BY_AIRPLANE_EVENT = "TRAVELED_BY_AIRPLANE_EVENT";
  ...
 }
 ```
@@ -402,15 +532,13 @@ public class PredictIO {
 ##### Sample codes
 The param of particular PredictIOListener methods are sent by intent as a Parcelable (PIOTripSegment/Location) object and can be fetched from the intent.
 
-###### For events with PIOTripSegment (departed, arrivalSuspected, arrived, transportationMode)
+###### For events with PIOTripSegment (departed, arrivalSuspected, arrived, transportationMode, beingStationaryAfterArrival, detectLargeDistanceTravel)
 ```java
 String intentAction = intent.getAction();
 PIOTripSegment pioTripSegment = intent.getParcelableExtra("PIOTripSegment");
 ```
-###### For events with Location (searchingInPerimeter, didUpdateLocation)
+###### For events with Location (searchingInPerimeter,  didUpdateLocation)
 ```java
 String intentAction = intent.getAction();
 Location location = intent.getParcelableExtra("Location");
 ```
-## Event callbacks flow diagram
-![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
