@@ -354,7 +354,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has traveled by airplane.
 
 #### Event callbacks flow diagram
-![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
+![](Images/PredictIOEventsFlow.png)
 
 #### Details
 ##### Departed
