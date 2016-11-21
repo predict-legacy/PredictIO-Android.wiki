@@ -7,6 +7,7 @@ Please follow these steps in order to integrate predict.io in your project.
 dependencies {
     compile 'com.google.android.gms:play-services-location:9.4.0'
     compile 'com.google.android.gms:play-services-base:9.4.0'
+    compile 'com.google.android.gms:play-services-maps:9.4.0'
 }
 ```
 >  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.4.0, otherwise there is a high possibility of getting errors.
