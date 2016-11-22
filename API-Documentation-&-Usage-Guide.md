@@ -491,7 +491,7 @@ is stationary or not
  */
 void beingStationaryAfterArrival(PIOTripSegment tripSegment);
 ```
-##### Traveled By Airplane
+##### Traveled By Airplane (Alpha)
 This method is invoked when predict.io detects that the user has traveled by airplane and
 just arrived at destination, this event is independent of usual vehicle trip detection and
 will not have predecessor departed event
@@ -511,6 +511,8 @@ will not have predecessor departed event
  */
 void traveledByAirplane(PIOTripSegment tripSegment);
 ```
+> ***Note:*** 'traveledByAirplane()' is an alpha feature and disable by default. Please contact us at developer@predict.io if you want to enable it.
+
 
 ## Local Broadcast
 These local broadcast actions/events triggered by predict.io.
