@@ -351,7 +351,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [SearchingInPerimeter](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [DidUpdateLocation](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#did-update-location) - Invoked when new location information is received from location services.
 * [BeingStationaryAfterArrival](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#being-stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not
-* [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has traveled by airplane.
+* [TraveledByAirplane](https://github.com/predict-io/PredictIO-Android/wiki/API-Documentation-&-Usage-Guide#traveled-by-airplane-alpha) - Invoked when predict.io detects that the user has traveled by airplane.
 
 #### Event callbacks flow diagram
 ![](Images/PredictIOEventsFlow.png)
