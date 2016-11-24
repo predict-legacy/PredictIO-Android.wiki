@@ -8,4 +8,4 @@
 ###### [Marshmallow Compatibility (Android 6.0)](https://github.com/predict-io/PredictIO-Android/wiki/Marshmallow-Compatibility-(Android-6.0))
 ###### [ProGuard Guide](https://github.com/predict-io/PredictIO-Android/wiki/ProGuard-Guide)
 ###### [Using Webhooks](https://github.com/predict-io/PredictIO-Android/wiki/Using-Webhooks)
-###### [FAQ](https://github.com/predict-io/PredictIO-Android/wiki/FAQ)
+###### [FAQ](https://support.predict.io)
