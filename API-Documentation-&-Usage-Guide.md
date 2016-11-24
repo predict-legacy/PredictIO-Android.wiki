@@ -511,7 +511,7 @@ will not have predecessor departed event
  */
 void traveledByAirplane(PIOTripSegment tripSegment);
 ```
-> ***Note:*** 'traveledByAirplane()' is an alpha feature and disable by default. Please contact us at developer@predict.io if you want to enable it.
+> ***Note:*** 'traveledByAirplane()' is an alpha feature and disabled by default. Please contact us at developer@predict.io if you want to enable it.
 
 
 ## Local Broadcast
