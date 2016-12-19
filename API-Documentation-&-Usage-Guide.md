@@ -426,6 +426,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  *                     departureZone: Departure zone
  *                     arrivalZone: Arrival Zone
  */
+ void suspectedArrival(PIOTripSegment tripSegment);
 ```
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
