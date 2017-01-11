@@ -1,5 +1,13 @@
 This guide helps you upgrade your app across versions. It lists updates and the steps you should take to prepare your app for a migration. Please [click here](https://github.com/predict-io/PredictIO-Android/releases) to view the latest release notes.
 
+### Upgrading from v3.2.0 to v3.2.1
+Add following permission in `AndroidManifest.xml` file.
+
+###### Permission tag
+```xml
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+```
+
 ### Upgrading from v3.1.0 to v3.2.0
 Three of the callbacks of listener has been renamed as given below, changed them accordingly in your code:
 

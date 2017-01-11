@@ -3,7 +3,7 @@ Please follow these steps in order to integrate predict.io in your project.
 - Copy provided [predict.io SDK JAR](https://github.com/predict-io/PredictIO-Android/tree/master/SDK) to your app's libs folder
 
 - Add this to your app build.gradle:
-```
+```gradle
 dependencies {
     compile 'com.google.android.gms:play-services-location:9.4.0'
     compile 'com.google.android.gms:play-services-base:9.4.0'
@@ -35,9 +35,10 @@ Permission tags
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
 ```
 Service tags
-```xml 
+```xml
 <service
     android:name="io.predict.sdk.detection.services.PIOMainService"
     android:exported="false" />

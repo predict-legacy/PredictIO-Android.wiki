@@ -3,7 +3,7 @@ Please follow these steps in order to integrate predict.io in your project.
 
 In order to use the library (Gradle dependency)
 - Add the following to your project level build.gradle:
-```gradle 
+```gradle
 allprojects {
     repositories {
         maven { url 'https://dl.bintray.com/predict-io/maven/' }
@@ -16,7 +16,7 @@ dependencies {
     compile 'com.google.android.gms:play-services-location:9.4.0'
     compile 'com.google.android.gms:play-services-base:9.4.0'
     compile 'com.google.android.gms:play-services-maps:9.4.0'
-    compile 'io.predict:predict-io:3.2.0'
+    compile 'io.predict:predict-io:3.2.1'
 }
 ```
 >  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.4.0, otherwise there is a high possibility of getting errors.
@@ -43,9 +43,10 @@ Permission tags
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
 ```
 Service tags
-```xml 
+```xml
 <service
     android:name="io.predict.sdk.detection.services.PIOMainService"
     android:exported="false" />
