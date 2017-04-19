@@ -283,6 +283,8 @@ PIOTripSegment represents a trip segment that contains UUID, departure location,
 public class PIOTripSegment {
     // UUID
     public final String UUID;
+    // Event UUID
+    public final String event_UUID;
     // Location from where the user departed
     public final Location departureLocation;
     // Start time of the trip
@@ -367,6 +369,7 @@ This method is invoked when predict.io detects that the user has just departed
  * @param tripSegment PIOTripSegment contains details about departed event. The following properties
  *                    are populated currently
  *                    UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                    event_UUID: Unique ID for particular event, e.g. departed event Id
  *                    departureLocation: The Location from where the user departed
  *                    departureTime: Time of departure
  *                    departureZone: Departure zone
@@ -384,6 +387,7 @@ This method is invoked when predict.io is unable to validate the last departure 
  * @param tripSegment: PIOTripSegment have departure canceled event information. The following properties
  *                     are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and departure canceled events
+ *                    `event_UUID: Unique ID for particular event, e.g. departure cancellation event Id
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Time of departure
  *                     transportationMode: Mode of transportation
@@ -400,6 +404,7 @@ Transport mode detection requires internet/data-connection.
  * @param tripSegment: PIOTripSegment contains details about users transportation mode. The
  *                     following properties are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     event_UUID: Unique ID for particular event, e.g. detected transport mode event Id
  *                     departureLocation: The Location from where the user departed
  *                     departureTime: Time of departure
  *                     transportationMode: Mode of transportation
@@ -418,6 +423,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  * @param tripSegment: PIOTripSegment contains details about arrival suspected event. The following
  *                     properties are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     event_UUID: Unique ID for particular event, e.g. suspected arrival event Id
  *                     departureLocation: The Location from where the user departed
  *                     arrivalLocation: The Location where the user arrived and ended the trip
  *                     departureTime: Time of departure
@@ -437,6 +443,7 @@ This method is invoked when predict.io detects that the user has just arrived at
  * @param tripSegment: PIOTripSegment contains details about arrived event. The following properties
  *                     are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     event_UUID: Unique ID for particular event, e.g. arrived event Id
  *                     departureLocation: The Location from where the user departed
  *                     arrivalLocation: The Location where the user arrived and ended the trip
  *                     departureTime: Time of departure
@@ -481,6 +488,7 @@ is stationary or not
  * @param tripSegment: PIOTripSegment contains details about arrived event. The following properties
  *                     are populated currently
  *                     UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *                     event_UUID: Unique ID for particular event, e.g. departure cancellation event Id
  *                     departureLocation: The Location from where the user departed
  *                     arrivalLocation: The Location where the user arrived and ended the trip
  *                     departureTime: Time of departure
@@ -505,6 +513,7 @@ will not have predecessor departed event
  * @param tripSegment: PIOTripSegment contains details about traveled by airplane event. The
  *                     following properties are populated currently
  *                     UUID: Unique ID for a trip segment
+ *                     event_UUID: Unique ID for particular event, e.g. travel by airplane event Id
  *                     departureLocation: The Location from where the user started journey
  *                     arrivalLocation: The Location where the user arrived and ended the journey
  *                     departureTime: Time of departure
